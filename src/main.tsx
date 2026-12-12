@@ -7,7 +7,7 @@ import "./style.css";
 import { BeginnerTip, LessonFaq } from "./BeginnerHelp";
 import { Metronome } from "./Metronome";
 import { LiveFlute } from "./LiveFlute";
-import { swaras, describeHoles } from "./swaras";
+import { swaras } from "./swaras";
 
 const notes = [0, 2, 4, 5, 6, 7, 9, 11].map((offset) => ({
   ...swaras[offset],
@@ -163,23 +163,8 @@ function App() {
           </button>
         ))}
       </div>
-      <div
-        className="fingerboard"
-        role="img"
-        aria-label={note.sa + " · " + describeHoles(note.pattern)}
-      >
-        {Array.from({ length: 6 }, (_, i) => (
-          <span
-            key={i}
-            className={
-              note.pattern[i] === "c"
-                ? "covered"
-                : note.pattern[i] === "h"
-                  ? "half"
-                  : ""
-            }
-          />
-        ))}
+      <div className="live-model">
+        <Flute pattern={note.pattern} />
       </div>
       <div className="legend">
         <span>● &nbsp;Covered</span>

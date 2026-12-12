@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { describeHoles } from "./swaras";
+
 // Orthographically project a tapered cylinder and its surface details.
 function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
   const ctx = canvas.getContext("2d");
@@ -155,12 +157,16 @@ export function Flute({ pattern }: { pattern?: string } = {}) {
   }, [angle, pattern]);
   return (
     <div className="model">
-      <div className="orbit" />
-      <div className="orbit orbit2" />
       <canvas
         ref={ref}
         tabIndex={0}
-        aria-label="Bamboo bansuri model. Drag or use left and right arrow keys to rotate."
+        aria-label={[
+          "Bamboo bansuri model.",
+          pattern && describeHoles(pattern),
+          "Drag or use left and right arrow keys to rotate.",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         onKeyDown={(e) => {
           if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
             e.preventDefault();
