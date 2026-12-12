@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "../Icon";
-import type { useInstrument } from "../audio";
+import { Icon } from "../ui/Icon";
+import type { useInstrument } from "../audio/useInstrument";
 export function Tuner({ audio }: { audio: ReturnType<typeof useInstrument> }) {
   const { pitch, state } = audio;
   const listening = state === "listening";

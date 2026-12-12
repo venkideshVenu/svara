@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import { Icon } from "../Icon";
-import { useInstrument } from "../audio";
+import { Icon } from "../ui/Icon";
+import { useInstrument } from "../audio/useInstrument";
 import { readStored, save } from "./storage";
 import { legacyDestination, routes, type Route } from "./routes";
 import "../style.css";

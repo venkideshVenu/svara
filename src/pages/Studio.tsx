@@ -1,9 +1,9 @@
 import { routes } from "../app/routes";
 import { mountPage, type PracticeProps } from "../app/mount";
-import { Icon } from "../Icon";
-import { Flute } from "../Flute";
+import { Icon } from "../ui/Icon";
+import { Flute } from "../flute/Flute";
 import { FingeringGuide } from "../practice/FingeringGuide";
-import { Metronome } from "../Metronome";
+import { Metronome } from "../metronome/Metronome";
 function Studio({ audio, base }: PracticeProps) {
   return (
     <>

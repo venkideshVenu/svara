@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { detectPitch, describePitch } from "../src/pitch.ts";
+import { detectPitch, describePitch } from "../src/audio/pitch.ts";
 for (const rate of [44100, 48000]) {
   test("identifies pitched tones at " + rate + " Hz", () => {
     for (const hz of [196, 261.63, 523.25, 587.33, 1046.5, 1760]) {
@@ -22,7 +22,7 @@ test("ignores silence and labels sharps and flats relative to nearest note", () 
 });
 
 test("maps both reference octaves to six-hole patterns and marks raised Ma", async () => {
-  const { fingeringFor } = await import("../src/swaras.ts");
+  const { fingeringFor } = await import("../src/music/swaras.ts");
   for (const base of [60, 72]) {
     assert.equal(fingeringFor(base - 5, base), "cccccc");
     assert.equal(fingeringFor(base + 5, base), "hooooo");

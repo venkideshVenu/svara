@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Flute } from "./Flute";
-import { describeHoles, fingeringFor } from "./swaras";
-import type { describePitch } from "./pitch";
+import { Flute } from "../flute/Flute";
+import { describeHoles, fingeringFor } from "../music/swaras";
+import type { describePitch } from "../audio/pitch";
 
 type Pitch = ReturnType<typeof describePitch>;
 export function LiveFlute({

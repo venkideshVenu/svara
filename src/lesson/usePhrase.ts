@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { swaras } from "../swaras";
+import { swaras } from "../music/swaras";
 import { readStored, save } from "../app/storage";
-import type { useInstrument } from "../audio";
+import type { useInstrument } from "../audio/useInstrument";
 export const phrase = [0, 2, 0].map((offset) => ({
   ...swaras[offset],
   offset,

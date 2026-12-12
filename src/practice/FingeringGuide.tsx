@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Flute } from "../Flute";
-import { Icon } from "../Icon";
-import { BeginnerTip } from "../BeginnerHelp";
+import { Flute } from "../flute/Flute";
+import { Icon } from "../ui/Icon";
+import { BeginnerTip } from "../lesson/BeginnerHelp";
 import { notes } from "./notes";
 import type { PracticeProps } from "../app/mount";
 export function FingeringGuide({

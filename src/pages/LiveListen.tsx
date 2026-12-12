@@ -1,8 +1,8 @@
 import { mountPage, type PracticeProps } from "../app/mount";
-import { LiveFlute } from "../LiveFlute";
+import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
-import { BeginnerTip } from "../BeginnerHelp";
-import { Metronome } from "../Metronome";
+import { BeginnerTip } from "../lesson/BeginnerHelp";
+import { Metronome } from "../metronome/Metronome";
 function LiveListen({ audio, base }: PracticeProps) {
   const { pitch } = audio;
   const listening = audio.state === "listening";

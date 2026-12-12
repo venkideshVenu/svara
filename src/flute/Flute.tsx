@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { describeHoles } from "./swaras";
+import { describeHoles } from "../music/swaras";
 
 // Orthographically project a tapered cylinder and its surface details.
 function draw(canvas: HTMLCanvasElement, pattern?: string) {

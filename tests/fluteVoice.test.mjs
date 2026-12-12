@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderFluteNote } from "../src/fluteVoice.ts";
-import { detectPitch } from "../src/pitch.ts";
+import { renderFluteNote } from "../src/audio/fluteVoice.ts";
+import { detectPitch } from "../src/audio/pitch.ts";
 
 test("flute references sustain their lesson pitch and release cleanly", () => {
   for (const rate of [44100, 48000]) {

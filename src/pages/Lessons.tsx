@@ -1,10 +1,10 @@
 import { mountPage, type PracticeProps } from "../app/mount";
-import { LiveFlute } from "../LiveFlute";
+import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
-import { BeginnerTip, LessonFaq } from "../BeginnerHelp";
+import { BeginnerTip, LessonFaq } from "../lesson/BeginnerHelp";
 import { usePhrase, phrase } from "../lesson/usePhrase";
-import { Icon } from "../Icon";
-import { Metronome } from "../Metronome";
+import { Icon } from "../ui/Icon";
+import { Metronome } from "../metronome/Metronome";
 function Lessons({ audio, base }: PracticeProps) {
   const { pitch } = audio;
   const listening = audio.state === "listening";
