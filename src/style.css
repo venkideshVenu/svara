@@ -680,9 +680,27 @@ footer i {
 }
 .live-layout .live-model {
   margin: 0;
+  background: none;
 }
 .live-layout .model {
   height: clamp(165px, 27vw, 265px);
+  background: none;
+}
+.live-layout .orbit {
+  display: none;
+}
+.live-layout .model-caption {
+  color: var(--muted);
+}
+.live-layout .model::before {
+  content: "";
+  position: absolute;
+  width: 55%;
+  height: 8%;
+  bottom: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #4b3b2426, transparent 70%);
+  pointer-events: none;
 }
 .live-layout .tuner {
   max-width: 490px;
@@ -701,8 +719,12 @@ footer i {
 }
 @media (prefers-reduced-motion: no-preference) {
   .live-layout canvas {
-    animation: flute-hover 5s ease-in-out infinite;
+    animation: flute-hover 6s ease-in-out infinite;
   }
+  .live-layout .model::before {
+    animation: flute-shadow 6s ease-in-out infinite;
+  }
+  .live-layout .model:has(canvas:active, canvas:focus-visible)::before,
   .live-layout canvas:active,
   .live-layout canvas:focus-visible {
     animation-play-state: paused;
@@ -711,10 +733,16 @@ footer i {
 @keyframes flute-hover {
   0%,
   100% {
-    transform: translateY(3px);
+    transform: translateY(3px) rotate(-0.35deg);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translateY(-4px) rotate(0.35deg);
+  }
+}
+@keyframes flute-shadow {
+  50% {
+    transform: scaleX(0.92);
+    opacity: 0.7;
   }
 }
 @media (max-width: 600px) {

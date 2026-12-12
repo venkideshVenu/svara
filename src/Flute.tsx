@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const { width: w, height: h } = canvas.getBoundingClientRect();
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = w * dpr;
   canvas.height = h * dpr;
