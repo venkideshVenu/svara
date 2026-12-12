@@ -6,12 +6,12 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #f7f0e6;
-  background: #18161b;
+  color: #182a47;
+  background: #f8f6ef;
   font-synthesis: none;
-  --forest: #f0b990;
-  --muted: #c7bdc8;
-  --border: #504951;
+  --accent: #234cc4;
+  --muted: #465872;
+  --border: #cbd4df;
   --serif:
     "Instrument Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -48,7 +48,7 @@ select:focus-visible {
 }
 header {
   border-bottom: 0;
-  background: #211e24;
+  background: #f8f6ef;
 }
 .topbar,
 main {
@@ -68,17 +68,17 @@ main {
   letter-spacing: -2px;
 }
 .brandmark {
-  background: var(--forest);
+  background: var(--accent);
   width: 35px;
   height: 35px;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  color: #30232b;
+  color: #ffffff;
   margin-right: 10px;
 }
 .branddot {
-  color: #f5b391;
+  color: #234cc4;
 }
 nav {
   display: flex;
@@ -105,8 +105,8 @@ nav a {
 }
 nav a[aria-current],
 nav a:hover {
-  color: var(--forest);
-  background: #38313a;
+  color: var(--accent);
+  background: #dde6f6;
 }
 .keybadge {
   margin-left: auto;
@@ -124,7 +124,7 @@ footer i,
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: #d9b5fa;
+  background: #234cc4;
   border-radius: 100%;
 }
 .heading {
@@ -137,12 +137,12 @@ footer i,
   font-size: 10px;
   letter-spacing: 1.8px;
   font-weight: 700;
-  color: #d5b2d9;
+  color: #234cc4;
 }
 .rule {
   width: 24px;
   height: 1px;
-  background: #aa80a6;
+  background: #8c9bb0;
 }
 h1,
 h2,
@@ -176,8 +176,8 @@ h1 {
   overflow: hidden;
   border-radius: 19px;
   background:
-    radial-gradient(ellipse at 82% 66%, #5a3942 0%, transparent 45%),
-    radial-gradient(ellipse at 65% -10%, #473749 0%, transparent 60%), #242026;
+    radial-gradient(ellipse at 82% 66%, #436fbd 0%, transparent 45%),
+    radial-gradient(ellipse at 65% -10%, #21468e 0%, transparent 60%), #182e59;
   color: #fff6e7;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -222,20 +222,20 @@ h1 {
 }
 .light-button {
   background: #f8ba94;
-  color: #2b1c27;
+  color: #182a47;
   margin-top: 20px;
 }
 .primary {
-  color: #291c18;
-  background: var(--forest);
+  color: #ffffff;
+  background: var(--accent);
 }
 .outline {
-  color: #f7eadc;
-  background: #39323c;
+  color: #263e69;
+  background: #dbe6fb;
   border: 1px solid transparent;
 }
 .outline span {
-  color: #c8b9c8;
+  color: #465872;
 }
 .primary:hover,
 .outline:hover,
@@ -297,14 +297,14 @@ h1 {
   width: 35px;
   height: 35px;
   border-radius: 9px;
-  background: #302b36;
-  color: #d9bee9;
+  background: #dde6f6;
+  color: #263e69;
   display: grid;
   place-items: center;
 }
 .ochre {
-  background: #392e28;
-  color: #f7bd91;
+  background: #ffe9c8;
+  color: #855320;
 }
 .card p {
   margin: 9px 0 16px;
@@ -312,23 +312,23 @@ h1 {
 .status {
   margin-left: auto;
   gap: 6px;
-  background: #363139;
+  background: #dde6f6;
   padding: 5px 9px;
   border-radius: 20px;
-  color: #e2d7dc;
+  color: #263e69;
   font-size: 11px;
 }
 .status i {
   width: 5px;
   height: 5px;
-  background: #b8a9bc;
+  background: #8c9bb0;
 }
 .status.on i {
-  background: #a4dbb8;
+  background: #13745f;
 }
 .meter {
   border: 1px solid transparent;
-  background: #27242b;
+  background: #eff2f6;
   border-radius: 10px;
   padding: 10px 20px 12px;
   margin-bottom: 15px;
@@ -340,13 +340,13 @@ h1 {
 }
 .readout b {
   font: 33px var(--serif);
-  color: var(--forest);
+  color: var(--accent);
 }
 .readout small,
 .legend,
 .scale-label {
   font-size: 11px;
-  color: #c1b5c7;
+  color: #465872;
 }
 .scale {
   height: 12px;
@@ -354,17 +354,17 @@ h1 {
   margin: 12px 0 4px;
   background: repeating-linear-gradient(
     90deg,
-    #67616a 0 1px,
+    #8c9bb0 0 1px,
     transparent 1px 4%
   );
-  border-bottom: 1px solid #57505e;
+  border-bottom: 1px solid #cbd4df;
 }
 .scale i {
   position: absolute;
   top: -3px;
   height: 17px;
   width: 3px;
-  background: #f8ae81;
+  background: #234cc4;
   transition: left 0.12s;
 }
 .scale-label {
@@ -372,7 +372,7 @@ h1 {
   justify-content: space-between;
 }
 .scale-label strong {
-  color: #e9b792;
+  color: #234cc4;
 }
 .tabs {
   display: flex;
@@ -380,9 +380,9 @@ h1 {
 }
 .tabs button {
   border: 0;
-  color: #d5c8d6;
+  color: #465872;
   border-radius: 6px;
-  background: #302b33;
+  background: #dde6f6;
   padding: 6px 13px;
   font-size: 13px;
 }
@@ -390,9 +390,9 @@ h1 {
   opacity: 0.7;
 }
 .tabs button.active {
-  background: #473749;
+  background: #284ba1;
   border-color: transparent;
-  color: #f1ceee;
+  color: #ffffff;
 }
 .legend {
   gap: 15px;
@@ -411,13 +411,13 @@ h1 {
 .card select {
   padding: 9px;
   border-radius: 6px;
-  background: #342e36;
+  background: #dbe6fb;
   border: 0;
 }
 .lesson ol {
   padding-left: 22px;
   line-height: 1.7;
-  color: #d1c8d0;
+  color: #465872;
 }
 .lesson h2,
 .card .eyebrow + h2 {
@@ -433,23 +433,23 @@ h1 {
 }
 .phrase span {
   padding: 8px 16px;
-  background: #302b33;
+  background: #dde6f6;
   border-radius: 8px;
 }
 .phrase .current {
-  background: #79513c;
+  background: #eed29f;
 }
 .phrase .done {
-  background: #365548;
+  background: #c4e4d4;
 }
 progress {
   width: 100%;
   height: 6px;
-  accent-color: var(--forest);
+  accent-color: var(--accent);
   margin-bottom: 14px;
 }
 .alert {
-  background: #573c2e;
+  background: #ffe9c8;
   padding: 12px 16px;
   margin-bottom: 16px;
   border-radius: 8px;
@@ -457,7 +457,7 @@ progress {
 footer {
   display: flex;
   justify-content: space-between;
-  color: #b3a7b6;
+  color: #465872;
   font-size: 11px;
   margin: 28px 0;
   padding-top: 16px;
@@ -568,7 +568,7 @@ footer i {
 .comparison strong {
   font: 26px var(--serif);
   margin-top: 2px;
-  color: var(--forest);
+  color: var(--accent);
 }
 .live-flute small {
   color: var(--muted);
@@ -582,7 +582,7 @@ footer i {
 .hole-key span {
   display: grid;
   text-align: center;
-  color: #dfc1df;
+  color: #263e69;
   font-size: 12px;
 }
 .hole-key b {
@@ -599,7 +599,7 @@ footer i {
   gap: 6px;
 }
 .recent span {
-  background: #332d37;
+  background: #dde6f6;
   padding: 5px 9px;
   border-radius: 6px;
   font-size: 12px;
@@ -652,7 +652,7 @@ footer i {
 }
 .metro .card-title strong {
   margin-left: auto;
-  color: var(--forest);
+  color: var(--accent);
 }
 .beats {
   display: flex;
@@ -670,7 +670,7 @@ footer i {
   font-size: 13px;
 }
 .beats .pulse {
-  background: var(--forest);
+  background: var(--accent);
   color: white;
 }
 .metro details {
@@ -678,7 +678,7 @@ footer i {
 }
 .card summary {
   cursor: pointer;
-  color: var(--forest);
+  color: var(--accent);
   padding-block: 6px;
   font-weight: 600;
 }
@@ -691,7 +691,7 @@ footer i {
   display: block;
   width: 100%;
   margin-top: 10px;
-  accent-color: var(--forest);
+  accent-color: var(--accent);
 }
 .lesson-faq {
   margin-top: 20px;
@@ -712,7 +712,7 @@ footer i {
   bottom: 16px;
   right: 16px;
   width: min(375px, calc(100% - 32px));
-  background: #352d39;
+  background: #eef2ff;
   border: 1px solid transparent;
   border-radius: 12px;
   box-shadow: 0 6px 25px #183d3020;
@@ -754,13 +754,13 @@ footer i {
 /* The instruments sit directly on the page. Light, spacing and typography
    distinguish tools; surface fills are reserved for inputs and readings. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 body {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 58vw 440px at 83% 0%, #30253299, transparent),
-    #18161b;
+    radial-gradient(ellipse 58vw 440px at 83% 0%, #b8d0fa99, transparent),
+    #f8f6ef;
 }
 header {
   background: transparent;
@@ -773,7 +773,7 @@ header {
 }
 .brandmark {
   border-radius: 50%;
-  background: linear-gradient(145deg, #ffd1aa, #c58da9);
+  background: linear-gradient(145deg, #1838a2, #527ed6);
 }
 .branddot {
   padding-left: 2px;
@@ -788,8 +788,8 @@ nav {
 }
 .layout-toggle,
 .move-tools button {
-  background: #312b35;
-  color: #f1e2ee;
+  background: #dde6f6;
+  color: #263e69;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -802,8 +802,8 @@ nav {
   white-space: nowrap;
 }
 .layout-toggle[aria-pressed="true"] {
-  background: #ddbddf;
-  color: #2d2130;
+  background: #dbe6fb;
+  color: #182a47;
 }
 .heading .eyebrow {
   display: none;
@@ -873,24 +873,24 @@ nav a,
 }
 .meter {
   border: 0;
-  background: linear-gradient(135deg, #302a33, #242127);
+  background: linear-gradient(135deg, #dbe6fb, #eff2f6);
 }
 .tile {
   border-radius: 50%;
 }
 .beats span {
-  background: #312b34;
+  background: #dde6f6;
 }
 .beats .pulse {
-  background: #f0b990;
-  color: #211921;
+  background: #234cc4;
+  color: #ffffff;
 }
 .move-tools {
   display: flex;
   align-items: center;
   gap: 4px;
   margin: 0 0 8px;
-  color: #ebc7e6;
+  color: #263e69;
   font-size: 12px;
   min-height: 28px;
 }
@@ -898,7 +898,7 @@ nav a,
   cursor: grab;
   flex: 1;
   padding: 5px 8px;
-  background: #302930;
+  background: #dde6f6;
   border-radius: 5px;
 }
 .move-tools button {
@@ -925,14 +925,14 @@ nav a,
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  background: radial-gradient(ellipse at 15% 65%, #382c38, transparent 67%);
+  background: radial-gradient(ellipse at 15% 65%, #eef2ff, transparent 67%);
   padding-inline: clamp(18px, 3.4vw, 52px);
 }
 .workspace-section[data-section="listen"] > .card:not(.live-flute) h2 {
   font-size: clamp(35px, 4vw, 58px);
 }
 .workspace-section[data-section="first-sound"] > .lesson {
-  background: linear-gradient(135deg, #372c33, transparent 92%);
+  background: linear-gradient(135deg, #eef2ff, transparent 92%);
   padding-inline: 24px;
 }
 .lesson ol {
@@ -942,7 +942,7 @@ nav a,
   padding-bottom: 8px;
 }
 .lesson li::marker {
-  color: #edb697;
+  color: #234cc4;
 }
 .metro .card-title strong,
 .readout small,

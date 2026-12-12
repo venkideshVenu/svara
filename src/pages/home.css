@@ -22,7 +22,7 @@ main[data-page="home"] {
     italic 1.12em/0.8 Baskerville,
     Georgia,
     serif;
-  color: #ffc099;
+  color: #234cc4;
 }
 .home-copy > p:not(.eyebrow),
 .home-paths p,
@@ -39,8 +39,8 @@ main[data-page="home"] {
   position: relative;
   min-width: 0;
   background:
-    radial-gradient(ellipse at 72% 35%, #59404f, transparent 61%),
-    linear-gradient(120deg, #232025, #332730 55%, #251f25);
+    radial-gradient(ellipse at 72% 35%, #e5effb, transparent 61%),
+    linear-gradient(120deg, #e5effb, #c8ddfc 55%, #e8f1f8);
   border-radius: 58% 18% 32px 32px / 22% 15% 32px 32px;
 }
 .home-stage {
@@ -55,7 +55,7 @@ main[data-page="home"] {
   background: repeating-radial-gradient(
     ellipse at 45% 100%,
     transparent 0 16px,
-    #edbebc2e 17px,
+    #3b62ba2e 17px,
     transparent 18px 24px
   );
   mask-image: radial-gradient(ellipse at 54% 50%, #000, transparent 69%);
@@ -89,14 +89,14 @@ main[data-page="home"] {
   gap: 2px;
   min-width: 43px;
   border: 0;
-  background: #453b46;
-  color: #f8ede5;
+  background: #eff4ff;
+  color: #193563;
   padding: 8px;
   border-radius: 13px;
 }
 .home-keys button[aria-pressed="true"] {
-  background: #f1ba92;
-  color: #281b19;
+  background: #234cc4;
+  color: white;
 }
 .home-keys small {
   font-size: 10px;
@@ -117,7 +117,7 @@ main[data-page="home"] {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #dcb9db;
+  color: #263e69;
   font-size: 13px;
 }
 .home-paths h2 {
@@ -130,7 +130,7 @@ main[data-page="home"] {
 }
 .home-paths a > svg {
   margin-top: auto;
-  color: #f5bc94;
+  color: #234cc4;
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-paths a > svg {
