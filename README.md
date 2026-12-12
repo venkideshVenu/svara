@@ -19,7 +19,7 @@ Open the localhost address printed by Vite. Click **Enable microphone** to start
 2. In **Live Listen**, enable the microphone to see the heard pitch and its suggested six-hole fingering. The recent-notes strip follows your playing. In **Studio**, compare the fingerings and reference tones for Ma and Ma♯ (tivra Ma). Hole order runs from the blowing hole toward the foot.
 3. In **Lessons**, listen to the phrase, then start practice. Each target advances after about 0.7 seconds within 20 cents of the selected pitch and octave.
 
-Audio is processed in the browser. The reference octave and phrase completion are saved in local storage. Reference tones are synthesized.
+Audio is processed in the browser. The reference octave and phrase completion are saved in local storage. Reference notes use a locally synthesized flute voice with a breath attack, sustained harmonics, and a soft release.
 
 ## Verify and build
 

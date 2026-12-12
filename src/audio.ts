@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { renderFluteNote } from "./fluteVoice";
 import { describePitch, detectPitch } from "./pitch";
 
 export function useInstrument() {
@@ -95,19 +96,24 @@ export function useInstrument() {
       setState("playing");
       await ctx.resume();
       if (token !== generation.current) return;
-      notes.forEach((midi, i) => {
-        const osc = ctx.createOscillator(),
-          gain = ctx.createGain();
-        const at = ctx.currentTime + 0.02 + i * 0.85;
-        osc.frequency.value = 440 * 2 ** ((midi - 69) / 12);
-        gain.gain.setValueAtTime(0, at);
-        gain.gain.linearRampToValueAtTime(0.22, at + 0.07);
-        gain.gain.exponentialRampToValueAtTime(0.001, at + 0.72);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(at);
-        osc.stop(at + 0.75);
-        if (i === notes.length - 1)
-          osc.onended = () => {
+      const voices = notes.map((midi, i) => {
+        const duration = i === notes.length - 1 ? 0.94 : 0.77;
+        const buffer = ctx.createBuffer(
+          1,
+          Math.ceil(ctx.sampleRate * duration),
+          ctx.sampleRate,
+        );
+        renderFluteNote(buffer.getChannelData(0), ctx.sampleRate, midi, i);
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        return source;
+      });
+      const startTime = ctx.currentTime + 0.02;
+      voices.forEach((source, i) => {
+        source.start(startTime + i * 0.79);
+        if (i === voices.length - 1)
+          source.onended = () => {
             if (token === generation.current) stop();
           };
       });
