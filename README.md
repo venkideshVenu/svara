@@ -29,4 +29,21 @@ npm run build
 npm run preview
 ```
 
-Deploy the generated `dist/` directory to a static HTTPS host at the site root. Hash navigation supports direct links to `/#live-listen`, `/#lessons` and `/#instrument`.
+Deploy `dist/` at the site root on a static HTTPS host with directory indexes enabled. Each URL has its own HTML entry. Refreshes and bookmarks work through ordinary file serving.
+
+| Page | URL |
+| --- | --- |
+| Studio | `/` |
+| Live Listen | `/live-listen/` |
+| Lessons | `/lessons/` |
+| Instrument | `/instrument/` |
+
+Existing bookmarks such as `/#lessons` redirect to their corresponding page. Page navigation uses standard links. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
+
+## Working on the app
+
+- Page entry components live in `src/pages/`. The shared layout, navigation metadata, legacy bookmark mapping, and page lifecycle live in `src/app/`.
+- `src/audio/` handles microphone input, pitch detection, and reference playback. `src/music/` contains swaras and fingering data. The tuner and fingering guide live in `src/practice/`.
+- Lesson behavior, the flute model, and the metronome each have their own directory. Keep feature-specific state with its feature.
+- To add a page, add its metadata to `src/app/routes.ts`, create an entry component in `src/pages/` that calls `mountPage`, and provide a matching HTML entry in the URL directory. Set its title and module script using an existing page as a template. Navigation and the Vite build read the route registry.
+- Run `npm test` and `npm run build` before committing. Tests cover the generated page entries, legacy links, pitch detection, fingering mappings, and reference audio.
