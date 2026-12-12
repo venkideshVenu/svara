@@ -801,3 +801,33 @@ footer i {
   margin-top: 10px;
   accent-color: var(--forest);
 }
+.lesson-faq {
+  margin-top: 20px;
+}
+.lesson-faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.lesson-faq details:last-child {
+  border: 0;
+}
+.lesson-faq h2 {
+  margin-bottom: 10px;
+}
+.beginner-tip {
+  position: fixed;
+  z-index: 5;
+  bottom: 16px;
+  right: 16px;
+  width: min(375px, calc(100% - 32px));
+  background: #fffdf4;
+  border: 1px solid #c7d0b9;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px #183d3020;
+  padding: 16px;
+}
+.beginner-tip p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 7px 0 12px;
+}
