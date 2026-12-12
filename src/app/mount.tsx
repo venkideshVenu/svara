@@ -33,44 +33,55 @@ function PageLayout({
     <>
       <header>
         <div className="topbar">
-          <a className="brand" href={routes.studio.path}>
+          <a
+            className="brand"
+            href={routes.home.path}
+            aria-label="Svara home"
+            aria-current={id === "home" ? "page" : undefined}
+          >
             <span className="brandmark">
               <Icon name="wave" size={24} />
             </span>
             Svara<span className="branddot">.</span>
           </a>
           <nav aria-label="Main navigation">
-            {Object.values(routes).map((route) => (
-              <a
-                key={route.path}
-                href={route.path}
-                aria-current={route === current ? "page" : undefined}
-              >
-                <Icon name={route.icon} size={16} />
-                {route.label}
-              </a>
-            ))}
+            {Object.values(routes)
+              .filter((route) => route !== routes.home)
+              .map((route) => (
+                <a
+                  key={route.path}
+                  href={route.path}
+                  aria-current={route === current ? "page" : undefined}
+                >
+                  <Icon name={route.icon} size={16} />
+                  {route.label}
+                </a>
+              ))}
           </nav>
-          <button
-            className="layout-toggle"
-            aria-pressed={editing}
-            onClick={() => setEditing(!editing)}
-          >
-            {editing ? "Done arranging" : "Arrange layout"}
-          </button>
+          {id !== "home" && (
+            <button
+              className="layout-toggle"
+              aria-pressed={editing}
+              onClick={() => setEditing(!editing)}
+            >
+              {editing ? "Done arranging" : "Arrange layout"}
+            </button>
+          )}
           <span className="keybadge">
             <i /> C natural
           </span>
         </div>
       </header>
       <main data-page={id}>
-        <div className="heading">
-          <span className="eyebrow">
-            <span className="rule" /> BANSURI STUDIO
-          </span>
-          <h1>{current.title}</h1>
-          <p>{current.description}</p>
-        </div>
+        {id !== "home" && (
+          <div className="heading">
+            <span className="eyebrow">
+              <span className="rule" /> BANSURI STUDIO
+            </span>
+            <h1>{current.title}</h1>
+            <p>{current.description}</p>
+          </div>
+        )}
         {audio.error && (
           <div role="alert" className="alert">
             {audio.error}
@@ -92,7 +103,7 @@ function PageLayout({
 export function mountPage(id: Route, Page: ComponentType<PracticeProps>) {
   function redirectBookmark() {
     const target = legacyDestination(location.hash);
-    if (id !== "studio" || !target) return false;
+    if (id !== "home" || !target) return false;
     location.replace(target + location.search);
     return true;
   }

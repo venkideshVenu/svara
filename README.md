@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the localhost address printed by Vite. Click **Enable microphone** to start listening. For a phone or a deployed site, serve the app over HTTPS. Reference tones and finger diagrams are available without microphone permission.
+Open the localhost address printed by Vite. Open **Live Listen** and click **Enable microphone** to start listening. For a phone or a deployed site, serve the app over HTTPS. Reference tones and finger diagrams are available without microphone permission.
 
 ## Practice
 
@@ -33,7 +33,8 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 
 | Page | URL |
 | --- | --- |
-| Studio | `/` |
+| Home | `/` |
+| Studio | `/studio/` |
 | Live Listen | `/live-listen/` |
 | Lessons | `/lessons/` |
 | Instrument | `/instrument/` |

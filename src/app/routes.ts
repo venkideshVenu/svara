@@ -1,6 +1,13 @@
 export const routes = {
-  studio: {
+  home: {
     path: "/",
+    label: "Home",
+    icon: "wave",
+    title: "Play your first Sa.",
+    description: "A beginner’s practice studio for the C-natural bansuri.",
+  },
+  studio: {
+    path: "/studio/",
     label: "Studio",
     icon: "grid",
     title: "Practice room",
