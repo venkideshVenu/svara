@@ -1,10 +1,12 @@
 import { useState, type ComponentType } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Icon } from "../ui/Icon";
 import { useInstrument } from "../audio/useInstrument";
 import { readStored, save } from "./storage";
 import { legacyDestination, routes, type Route } from "./routes";
 import "../style.css";
+import "./motion.css";
 import { LayoutEditing } from "./Workspace";
 
 export interface PracticeProps {
@@ -111,7 +113,8 @@ export function mountPage(id: Route, Page: ComponentType<PracticeProps>) {
   window.addEventListener("hashchange", redirectBookmark);
   function mount() {
     const root = createRoot(document.getElementById("root")!);
-    root.render(<PageLayout id={id} Page={Page} />);
+    // Commit the destination before the browser captures its navigation snapshot.
+    flushSync(() => root.render(<PageLayout id={id} Page={Page} />));
     // Release microphone tracks and audio clocks even when the browser caches this document.
     window.addEventListener("pagehide", () => root.unmount(), { once: true });
   }
