@@ -15,7 +15,7 @@ Open the localhost address printed by Vite. Click **Enable microphone** to start
 
 ## Practice
 
-1. In **Instrument**, choose the reference octave closest to your flute's Sa (C4 or C5). Drag the flute to rotate it, or focus the model and use the arrow keys.
+1. In **Instrument**, choose the reference octave closest to your flute's Sa (C4 or C5). The floating flute faces forward so all six finger holes stay visible.
 2. In **Live Listen**, enable the microphone to see the heard pitch and its suggested six-hole fingering. The recent-notes strip follows your playing. In **Studio**, compare the fingerings and reference tones for Ma and Ma♯ (tivra Ma). Hole order runs from the blowing hole toward the foot.
 3. In **Lessons**, listen to the phrase, then start practice. Each target advances after about 0.7 seconds within 20 cents of the selected pitch and octave.
 

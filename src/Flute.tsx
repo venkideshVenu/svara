@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { describeHoles } from "./swaras";
 
 // Orthographically project a tapered cylinder and its surface details.
-function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
+function draw(canvas: HTMLCanvasElement, pattern?: string) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const w = canvas.clientWidth;
@@ -48,7 +48,7 @@ function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
   ctx.shadowColor = "transparent";
   for (let i = 0; i < 95; i++) {
     const x = (i * 119.37) % length;
-    const a = i * 3.79 + rotation;
+    const a = i * 3.79;
     if (Math.cos(a) < 0) continue;
     ctx.beginPath();
     ctx.moveTo(...point(x, a));
@@ -77,7 +77,7 @@ function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
     }
   }
   for (const [i, x] of [47, 205, 242, 278, 321, 358, 395].entries()) {
-    const a = rotation - 0.3;
+    const a = -0.3;
     if (Math.cos(a) < 0) continue;
     const [cx, cy] = point(x, a);
     ctx.beginPath();
@@ -146,47 +146,22 @@ function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
 
 export function Flute({ pattern }: { pattern?: string } = {}) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [angle, setAngle] = useState(0);
-  const drag = useRef<number | null>(null);
   useEffect(() => {
     const el = ref.current!;
-    const observer = new ResizeObserver(() => draw(el, angle, pattern));
+    const observer = new ResizeObserver(() => draw(el, pattern));
     observer.observe(el);
-    draw(el, angle, pattern);
+    draw(el, pattern);
     return () => observer.disconnect();
-  }, [angle, pattern]);
+  }, [pattern]);
   return (
     <div className="model">
       <canvas
         ref={ref}
-        tabIndex={0}
-        aria-label={[
-          "Bamboo bansuri model.",
-          pattern && describeHoles(pattern),
-          "Drag or use left and right arrow keys to rotate.",
-        ]
+        role="img"
+        aria-label={["Bamboo bansuri model.", pattern && describeHoles(pattern)]
           .filter(Boolean)
           .join(" ")}
-        onKeyDown={(e) => {
-          if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-            e.preventDefault();
-            setAngle((a) => a + (e.key === "ArrowLeft" ? -0.2 : 0.2));
-          }
-        }}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = e.clientX;
-        }}
-        onPointerMove={(e) => {
-          if (drag.current !== null) {
-            const delta = e.clientX - drag.current;
-            setAngle((a) => a + delta * 0.02);
-            drag.current = e.clientX;
-          }
-        }}
-        onLostPointerCapture={() => (drag.current = null)}
       />
-      <span className="model-caption">⟳ &nbsp; Drag to rotate</span>
     </div>
   );
 }

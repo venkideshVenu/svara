@@ -255,21 +255,9 @@ h1 {
   position: absolute;
   width: 99%;
   height: 96%;
-  touch-action: pan-y;
-  cursor: grab;
-  z-index: 1;
-}
-.model canvas:active {
-  cursor: grabbing;
-}
-.model-caption {
-  position: absolute;
-  bottom: 17px;
-  right: 21px;
-  color: #d8dfc9;
-  font-size: 11px;
-  letter-spacing: 0.35px;
+
   pointer-events: none;
+  z-index: 1;
 }
 
 .section-title {
@@ -539,10 +527,7 @@ footer i {
   .card {
     padding: 20px;
   }
-  .model-caption {
-    right: 14px;
-    bottom: 12px;
-  }
+
   .section-title {
     margin-top: 22px;
   }
@@ -633,9 +618,7 @@ footer i {
   height: clamp(165px, 27vw, 265px);
   background: none;
 }
-.live-model .model-caption {
-  color: var(--muted);
-}
+
 .model::before {
   content: "";
   position: absolute;
@@ -668,19 +651,14 @@ footer i {
   .model::before {
     animation: flute-shadow 6s ease-in-out infinite;
   }
-  .model:has(canvas:active, canvas:focus-visible)::before,
-  .model canvas:active,
-  .model canvas:focus-visible {
-    animation-play-state: paused;
-  }
 }
 @keyframes flute-hover {
   0%,
   100% {
-    transform: translateY(3px) rotate(-0.35deg);
+    transform: translateY(3px);
   }
   50% {
-    transform: translateY(-4px) rotate(0.35deg);
+    transform: translateY(-4px);
   }
 }
 @keyframes flute-shadow {
