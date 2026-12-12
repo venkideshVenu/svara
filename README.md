@@ -16,7 +16,7 @@ Open the localhost address printed by Vite. Click **Enable microphone** to start
 ## Practice
 
 1. In **Instrument**, choose the reference octave closest to your flute's Sa (C4 or C5). Drag the flute to rotate it, or focus the model and use the arrow keys.
-2. In **Studio**, select Sa, Re, or Ga to see the finger positions and hear the reference. Hole order runs from the blowing hole toward the foot.
+2. In **Live Listen**, enable the microphone to see the heard pitch and its suggested six-hole fingering. The recent-notes strip follows your playing. In **Studio**, compare the fingerings and reference tones for Ma and Ma♯ (tivra Ma). Hole order runs from the blowing hole toward the foot.
 3. In **Lessons**, listen to the phrase, then start practice. Each target advances after about 0.7 seconds within 20 cents of the selected pitch and octave.
 
 Audio is processed in the browser. The reference octave and phrase completion are saved in local storage. Reference tones are synthesized.
@@ -29,4 +29,4 @@ npm run build
 npm run preview
 ```
 
-Deploy the generated `dist/` directory to a static HTTPS host at the site root. Hash navigation supports direct links to `/#lessons` and `/#instrument`.
+Deploy the generated `dist/` directory to a static HTTPS host at the site root. Hash navigation supports direct links to `/#live-listen`, `/#lessons` and `/#instrument`.

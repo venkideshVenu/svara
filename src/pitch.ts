@@ -1,4 +1,4 @@
-import {swaras} from "./swaras.ts";
+import { swaras } from "./swaras.ts";
 export function describePitch(hz: number) {
   const exact = 69 + 12 * Math.log2(hz / 440);
   const midi = Math.round(exact);

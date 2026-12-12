@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Orthographically project a tapered cylinder and its surface details.
-function draw(canvas: HTMLCanvasElement, rotation: number, pattern?:string) {
+function draw(canvas: HTMLCanvasElement, rotation: number, pattern?: string) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width: w, height: h } = canvas.getBoundingClientRect();
@@ -104,22 +104,22 @@ function draw(canvas: HTMLCanvasElement, rotation: number, pattern?:string) {
     );
     ctx.strokeStyle = "#181914";
     ctx.stroke();
-    if(i && pattern){
-      const hole=pattern[i-1];
+    if (i && pattern) {
+      const hole = pattern[i - 1];
       ctx.save();
-      ctx.translate(cx,cy);
-      ctx.scale(1,Math.max(.04,Math.cos(a)));
+      ctx.translate(cx, cy);
+      ctx.scale(1, Math.max(0.04, Math.cos(a)));
       ctx.beginPath();
-      ctx.arc(0,0,8,0,2*Math.PI);
-      ctx.fillStyle="#244537";
+      ctx.arc(0, 0, 8, 0, 2 * Math.PI);
+      ctx.fillStyle = "#244537";
       ctx.fill();
-      ctx.strokeStyle="#fff4bf";
-      ctx.lineWidth=2;
+      ctx.strokeStyle = "#fff4bf";
+      ctx.lineWidth = 2;
       ctx.stroke();
       ctx.clip();
-      ctx.fillStyle="#fff4bf";
-      if(hole==="c")ctx.fillRect(-9,-9,18,18);
-      if(hole==="h")ctx.fillRect(-9,-9,9,18);
+      ctx.fillStyle = "#fff4bf";
+      if (hole === "c") ctx.fillRect(-9, -9, 18, 18);
+      if (hole === "h") ctx.fillRect(-9, -9, 9, 18);
       ctx.restore();
     }
   }
@@ -141,17 +141,17 @@ function draw(canvas: HTMLCanvasElement, rotation: number, pattern?:string) {
   ctx.fill();
 }
 
-export function Flute({pattern}:{pattern?:string} = {}) {
+export function Flute({ pattern }: { pattern?: string } = {}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [angle, setAngle] = useState(0);
   const drag = useRef<number | null>(null);
   useEffect(() => {
     const el = ref.current!;
-    const observer = new ResizeObserver(() => draw(el, angle,pattern));
+    const observer = new ResizeObserver(() => draw(el, angle, pattern));
     observer.observe(el);
-    draw(el, angle,pattern);
+    draw(el, angle, pattern);
     return () => observer.disconnect();
-  }, [angle,pattern]);
+  }, [angle, pattern]);
   return (
     <div className="model">
       <div className="orbit" />

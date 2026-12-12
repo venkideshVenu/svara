@@ -4,19 +4,19 @@ import { Flute } from "./Flute";
 import { Icon } from "./Icon";
 import { useInstrument } from "./audio";
 import "./style.css";
+import { LiveFlute } from "./LiveFlute";
+import { swaras, describeHoles } from "./swaras";
 
-const notes = [
-  { sa: "Sa", name: "C", holes: 3, offset: 0 },
-  { sa: "Re", name: "D", holes: 2, offset: 2 },
-  { sa: "Ga", name: "E", holes: 1, offset: 4 },
-];
+const notes = [0, 2, 4, 5, 6, 7, 9, 11].map((offset) => ({
+  ...swaras[offset],
+  offset,
+}));
 const phrase = [0, 1, 0];
-const pages = ["Studio", "Lessons", "Instrument"] as const;
+const pages = ["Studio", "Live Listen", "Lessons", "Instrument"] as const;
+const slug = (page: string) => page.toLowerCase().replaceAll(" ", "-");
 type Page = (typeof pages)[number];
 function readPage(): Page {
-  return (
-    pages.find((p) => p.toLowerCase() === location.hash.slice(1)) || "Studio"
-  );
+  return pages.find((p) => slug(p) === location.hash.slice(1)) || "Studio";
 }
 function readStored(key: string) {
   try {
@@ -142,7 +142,10 @@ function App() {
         </span>
         <h2>Fingering guide</h2>
       </div>
-      <p>Explore the first three notes on your bansuri.</p>
+      <p>
+        Ma♯ is tivra Ma, the raised Ma. Hear it next to Ma and compare the top
+        hole.
+      </p>
       <div className="tabs" aria-label="Select a note">
         {notes.map((n, i) => (
           <button
@@ -161,19 +164,24 @@ function App() {
       <div
         className="fingerboard"
         role="img"
-        aria-label={
-          note.sa +
-          ": cover the first " +
-          note.holes +
-          " finger holes nearest the blowing hole"
-        }
+        aria-label={note.sa + " · " + describeHoles(note.pattern)}
       >
         {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} className={i < note.holes ? "covered" : ""} />
+          <span
+            key={i}
+            className={
+              note.pattern[i] === "c"
+                ? "covered"
+                : note.pattern[i] === "h"
+                  ? "half"
+                  : ""
+            }
+          />
         ))}
       </div>
       <div className="legend">
         <span>● &nbsp;Covered</span>
+        <span>◐ &nbsp;Half-covered</span>
         <span>○ &nbsp;Open</span>
       </div>
       <button
@@ -255,12 +263,12 @@ function App() {
           <nav aria-label="Main navigation">
             {pages.map((p, i) => (
               <a
-                href={"#" + p.toLowerCase()}
+                href={"#" + slug(p)}
                 key={p}
                 aria-current={page === p ? "page" : undefined}
               >
                 <Icon
-                  name={(["grid", "book", "music"] as const)[i]}
+                  name={(["grid", "wave", "book", "music"] as const)[i]}
                   size={16}
                 />
                 {p}
@@ -282,14 +290,18 @@ function App() {
               ? "Practice room"
               : page === "Lessons"
                 ? "Your first lesson"
-                : "Your instrument"}
+                : page === "Live Listen"
+                  ? "Live Listen"
+                  : "Your instrument"}
           </h1>
           <p>
             {page === "Studio"
               ? "Tune in, explore your flute, and build a little practice each day."
               : page === "Lessons"
                 ? "Take your time. A single clear note is a good place to begin."
-                : "Explore the shape, sound, and fingerings of your bansuri."}
+                : page === "Live Listen"
+                  ? "Play one note at a time to see its swara, pitch accuracy, and fingering."
+                  : "Explore the shape, sound, and fingerings of your bansuri."}
           </p>
         </div>
         {audio.error && (
@@ -305,10 +317,26 @@ function App() {
               <span className="section-line" />
             </div>
             <div className="cards">
-              {tuner}
+              <article className="card">
+                <span className="eyebrow">MICROPHONE PRACTICE</span>
+                <h2>Live Listen</h2>
+                <p>
+                  See the notes you play and follow their fingerings on your
+                  bansuri.
+                </p>
+                <a className="primary" href="#live-listen">
+                  <Icon name="mic" /> Open Live Listen
+                </a>
+              </article>
               {chart}
             </div>
           </>
+        )}
+        {page === "Live Listen" && (
+          <div className="cards live-layout">
+            <LiveFlute pitch={pitch} base={base} listening={listening} />
+            {tuner}
+          </div>
         )}
         {page === "Instrument" && (
           <>
@@ -461,6 +489,19 @@ function App() {
                   </button>
                 </div>
               </article>
+              <LiveFlute
+                pitch={pitch}
+                base={base}
+                listening={listening}
+                target={
+                  step !== null && step < phrase.length
+                    ? notes[phrase[step]].sa +
+                      " · " +
+                      notes[phrase[step]].name +
+                      (base === 60 ? 4 : 5)
+                    : undefined
+                }
+              />
               {tuner}
             </div>
           </>

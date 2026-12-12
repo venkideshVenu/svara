@@ -21,15 +21,15 @@ test("ignores silence and labels sharps and flats relative to nearest note", () 
   assert.equal(describePitch(580).cents < 0, true);
 });
 
-test("maps both reference octaves to six-hole patterns and marks raised Ma",async()=>{
-  const {fingeringFor}=await import("../src/swaras.ts");
-  for(const base of [60,72]){
-    assert.equal(fingeringFor(base-5,base),"cccccc");
-    assert.equal(fingeringFor(base+5,base),"hooooo");
-    assert.equal(fingeringFor(base+6,base),"oooooo");
-    assert.equal(fingeringFor(base+18,base),"oooooo");
-    assert.equal(fingeringFor(base+19,base),undefined);
-    const pitch=describePitch(440*2**((base+6-69)/12));
-    assert.deepEqual([pitch.swara,pitch.name],["Ma♯","F♯"]);
+test("maps both reference octaves to six-hole patterns and marks raised Ma", async () => {
+  const { fingeringFor } = await import("../src/swaras.ts");
+  for (const base of [60, 72]) {
+    assert.equal(fingeringFor(base - 5, base), "cccccc");
+    assert.equal(fingeringFor(base + 5, base), "hooooo");
+    assert.equal(fingeringFor(base + 6, base), "oooooo");
+    assert.equal(fingeringFor(base + 18, base), "oooooo");
+    assert.equal(fingeringFor(base + 19, base), undefined);
+    const pitch = describePitch(440 * 2 ** ((base + 6 - 69) / 12));
+    assert.deepEqual([pitch.swara, pitch.name], ["Ma♯", "F♯"]);
   }
 });

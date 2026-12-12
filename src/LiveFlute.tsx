@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from "react";
+import { Flute } from "./Flute";
+import { describeHoles, fingeringFor } from "./swaras";
+import type { describePitch } from "./pitch";
+
+type Pitch = ReturnType<typeof describePitch>;
+export function LiveFlute({
+  pitch,
+  base,
+  listening,
+  target,
+}: {
+  pitch: Pitch | null;
+  base: number;
+  listening: boolean;
+  target?: string;
+}) {
+  const pattern = pitch ? fingeringFor(pitch.midi, base) : undefined;
+  const [recent, setRecent] = useState<string[]>([]);
+  const candidate = useRef({ midi: -1, frames: 0 });
+  const previous = useRef(-1);
+  useEffect(() => {
+    if (listening) setRecent([]);
+    previous.current = -1;
+    candidate.current = { midi: -1, frames: 0 };
+  }, [listening]);
+  useEffect(() => {
+    if (!pitch) {
+      previous.current = -1;
+      candidate.current = { midi: -1, frames: 0 };
+      return;
+    }
+    const midi = pitch.midi;
+    if (candidate.current.midi !== midi)
+      candidate.current = { midi, frames: 0 };
+    candidate.current.frames++;
+    if (candidate.current.frames < 2 || previous.current === midi) return;
+    previous.current = midi;
+    if (pitch)
+      setRecent((old) => [
+        ...old.slice(-7),
+        pitch.swara + " · " + pitch.name + pitch.octave,
+      ]);
+  }, [pitch]);
+  return (
+    <section className="card live-flute">
+      <div className="card-title">
+        <h2>What you played</h2>
+      </div>
+      <div className="comparison">
+        {target && (
+          <div>
+            <small>Target</small>
+            <strong>{target}</strong>
+          </div>
+        )}
+        <div>
+          <small>Heard</small>
+          <strong>
+            {pitch ? pitch.swara + " · " + pitch.name + pitch.octave : "—"}
+          </strong>
+        </div>
+      </div>
+      <div className="live-model">
+        <Flute pattern={pattern} />
+      </div>
+      {pattern ? (
+        <>
+          <div className="hole-key" aria-label={describeHoles(pattern)}>
+            {Array.from(pattern, (h, i) => (
+              <span key={i} aria-hidden="true">
+                <b>{h === "c" ? "●" : h === "h" ? "◐" : "○"}</b>
+                {i + 1}
+              </span>
+            ))}
+          </div>
+          <small>● Closed &nbsp; ◐ Half-covered &nbsp; ○ Open</small>
+        </>
+      ) : (
+        <p>
+          {pitch
+            ? "This pitch is outside the mapped registers for your reference Sa."
+            : listening
+              ? "Play a steady note to see its fingering."
+              : "Enable the microphone to see the fingering for the note you play."}
+        </p>
+      )}
+      <p>
+        Suggested fingering for the heard pitch. Hole 1 is nearest the blowing
+        hole.
+      </p>
+      <h3>Recent notes</h3>
+      <div className="recent">
+        {recent.length ? (
+          recent.map((n, i) => <span key={i}>{n}</span>)
+        ) : (
+          <small>Your notes will appear here as you play.</small>
+        )}
+      </div>
+    </section>
+  );
+}
