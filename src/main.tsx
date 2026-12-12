@@ -4,6 +4,7 @@ import { Flute } from "./Flute";
 import { Icon } from "./Icon";
 import { useInstrument } from "./audio";
 import "./style.css";
+import { Metronome } from "./Metronome";
 import { LiveFlute } from "./LiveFlute";
 import { swaras, describeHoles } from "./swaras";
 
@@ -510,6 +511,7 @@ function App() {
             </div>
           </>
         )}
+        {page !== "Instrument" && <Metronome key={page} />}
         <footer>
           <span>Svara · Bansuri practice studio</span>
           <span>

@@ -755,3 +755,49 @@ footer i {
     gap: 4px;
   }
 }
+.metro {
+  margin-top: 20px;
+}
+.metro .card-title strong {
+  margin-left: auto;
+  color: var(--forest);
+}
+.beats {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 15px;
+  flex-wrap: wrap;
+}
+.beats span {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.beats .pulse {
+  background: var(--forest);
+  color: white;
+}
+.metro details {
+  margin-top: 16px;
+}
+.card summary {
+  cursor: pointer;
+  color: var(--forest);
+  padding-block: 6px;
+  font-weight: 600;
+}
+.metro-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
+}
+.metro-settings input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--forest);
+}
