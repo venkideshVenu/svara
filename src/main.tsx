@@ -333,9 +333,13 @@ function App() {
           </>
         )}
         {page === "Live Listen" && (
-          <div className="cards live-layout">
-            <LiveFlute pitch={pitch} base={base} listening={listening} />
-            {tuner}
+          <div className="live-layout">
+            <LiveFlute
+              pitch={pitch}
+              base={base}
+              listening={listening}
+              tuner={tuner}
+            />
           </div>
         )}
         {page === "Instrument" && (

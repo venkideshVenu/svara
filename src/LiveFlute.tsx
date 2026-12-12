@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { Flute } from "./Flute";
 import { describeHoles, fingeringFor } from "./swaras";
 import type { describePitch } from "./pitch";
@@ -9,11 +10,13 @@ export function LiveFlute({
   base,
   listening,
   target,
+  tuner,
 }: {
   pitch: Pitch | null;
   base: number;
   listening: boolean;
   target?: string;
+  tuner?: ReactNode;
 }) {
   const pattern = pitch ? fingeringFor(pitch.midi, base) : undefined;
   const [recent, setRecent] = useState<string[]>([]);
@@ -44,26 +47,31 @@ export function LiveFlute({
   }, [pitch]);
   return (
     <section className="card live-flute">
-      <div className="card-title">
-        <h2>What you played</h2>
-      </div>
-      <div className="comparison">
-        {target && (
-          <div>
-            <small>Target</small>
-            <strong>{target}</strong>
+      {!tuner && (
+        <>
+          <div className="card-title">
+            <h2>What you played</h2>
           </div>
-        )}
-        <div>
-          <small>Heard</small>
-          <strong>
-            {pitch ? pitch.swara + " · " + pitch.name + pitch.octave : "—"}
-          </strong>
-        </div>
-      </div>
+          <div className="comparison">
+            {target && (
+              <div>
+                <small>Target</small>
+                <strong>{target}</strong>
+              </div>
+            )}
+            <div>
+              <small>Heard</small>
+              <strong>
+                {pitch ? pitch.swara + " · " + pitch.name + pitch.octave : "—"}
+              </strong>
+            </div>
+          </div>
+        </>
+      )}
       <div className="live-model">
         <Flute pattern={pattern} />
       </div>
+      {tuner}
       {pattern ? (
         <>
           <div className="hole-key" aria-label={describeHoles(pattern)}>
