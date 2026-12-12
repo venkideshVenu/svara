@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { MetronomeModel } from "./MetronomeModel";
+
 const defaults = { bpm: 60, beats: 4, volume: 35, accent: true };
 function loadSettings() {
   try {
@@ -28,6 +30,7 @@ export function Metronome() {
   const [running, setRunning] = useState(false);
   const [beat, setBeat] = useState(-1);
   const [error, setError] = useState("");
+  const angle = useRef<() => number>(() => 0);
   const dispose = useRef<() => void>(() => {});
   useEffect(() => {
     config.current = settings;
@@ -52,6 +55,7 @@ export function Metronome() {
       let timer = 0;
       dispose.current = () => {
         active = false;
+        angle.current = () => 0;
         clearInterval(timer);
         flashes.forEach((id) => clearTimeout(id));
         void ctx.close();
@@ -62,6 +66,18 @@ export function Metronome() {
       if (!active) return;
       let next = ctx.currentTime + 0.02;
       let index = 0;
+      let direction = 1;
+      let swings: { at: number; duration: number; direction: number }[] = [];
+      angle.current = () => {
+        const now = ctx.currentTime;
+        const swing =
+          swings[swings.length - 1]?.at <= now
+            ? swings[swings.length - 1]
+            : swings[swings.length - 2];
+        if (!swing) return 0;
+        const progress = Math.min(1, (now - swing.at) / swing.duration);
+        return swing.direction * 0.42 * Math.cos(Math.PI * progress);
+      };
       function schedule() {
         if (next < ctx.currentTime) next = ctx.currentTime + 0.01;
         while (next < ctx.currentTime + 0.1) {
@@ -86,6 +102,11 @@ export function Metronome() {
             Math.max(0, (next - ctx.currentTime) * 1000),
           );
           flashes.add(id);
+          swings = [
+            ...swings.slice(-1),
+            { at: next, duration: 60 / bpm, direction },
+          ];
+          direction *= -1;
           next += 60 / bpm;
           index = current + 1;
         }
@@ -103,24 +124,29 @@ export function Metronome() {
   }
   return (
     <section className="card metro">
-      <div className="card-title">
-        <h2>Metronome</h2>
-        <strong>{settings.bpm} BPM</strong>
+      <div className="metro-display">
+        <MetronomeModel running={running} bpm={settings.bpm} angle={angle} />
+        <div className="metro-controls">
+          <div className="card-title">
+            <h2>Metronome</h2>
+            <strong>{settings.bpm} BPM</strong>
+          </div>
+          <p>
+            Play one note per beat. Use headphones or set the click volume to
+            zero when practicing with the microphone.
+          </p>
+          <div className="beats" aria-label={settings.beats + " beats per bar"}>
+            {Array.from({ length: settings.beats }, (_, i) => (
+              <span key={i} className={beat === i ? "pulse" : ""}>
+                {i + 1}
+              </span>
+            ))}
+          </div>
+          <button className="primary" onClick={running ? stop : start}>
+            {running ? "Stop metronome" : "Start metronome"}
+          </button>
+        </div>
       </div>
-      <p>
-        Play one note per beat. Use headphones or set the click volume to zero
-        when practicing with the microphone.
-      </p>
-      <div className="beats" aria-label={settings.beats + " beats per bar"}>
-        {Array.from({ length: settings.beats }, (_, i) => (
-          <span key={i} className={beat === i ? "pulse" : ""}>
-            {i + 1}
-          </span>
-        ))}
-      </div>
-      <button className="primary" onClick={running ? stop : start}>
-        {running ? "Stop metronome" : "Start metronome"}
-      </button>
       <details>
         <summary>Metronome settings</summary>
         <div className="metro-settings">

@@ -753,3 +753,30 @@ footer i {
   line-height: 1.5;
   margin: 7px 0 12px;
 }
+.metro-display {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 4vw, 46px);
+}
+.metronome-model {
+  width: clamp(130px, 19vw, 210px);
+  height: 210px;
+  flex: none;
+}
+.metro-controls {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .metro-display {
+    flex-direction: column;
+    gap: 0;
+  }
+  .metronome-model {
+    width: 160px;
+    height: 160px;
+  }
+  .metro-controls {
+    width: 100%;
+  }
+}
