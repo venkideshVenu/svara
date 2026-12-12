@@ -3,6 +3,8 @@ import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
 import { BeginnerTip } from "../lesson/BeginnerHelp";
 import { Metronome } from "../metronome/Metronome";
+import "./live-listen.css";
+
 function LiveListen({ audio, base }: PracticeProps) {
   const { pitch } = audio;
   const listening = audio.state === "listening";
@@ -15,8 +17,8 @@ function LiveListen({ audio, base }: PracticeProps) {
           listening={listening}
           tuner={<Tuner audio={audio} />}
         />
+        <Metronome settingsOpen />
       </div>
-      <Metronome />
       <BeginnerTip swara={pitch?.swara} />
     </>
   );

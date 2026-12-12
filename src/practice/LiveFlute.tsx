@@ -72,38 +72,46 @@ export function LiveFlute({
         <Flute pattern={pattern} />
       </div>
       {tuner}
-      {pattern ? (
-        <>
-          <div className="hole-key" aria-label={describeHoles(pattern)}>
-            {Array.from(pattern, (h, i) => (
-              <span key={i} aria-hidden="true">
-                <b>{h === "c" ? "●" : h === "h" ? "◐" : "○"}</b>
-                {i + 1}
-              </span>
-            ))}
+      <div className="listen-details">
+        <section className="fingering-info">
+          {tuner && <h3>Fingering</h3>}
+          {pattern ? (
+            <>
+              <div className="hole-key" aria-label={describeHoles(pattern)}>
+                {Array.from(pattern, (h, i) => (
+                  <span key={i} aria-hidden="true">
+                    <b>{h === "c" ? "●" : h === "h" ? "◐" : "○"}</b>
+                    {i + 1}
+                  </span>
+                ))}
+              </div>
+              <small>● Closed &nbsp; ◐ Half-covered &nbsp; ○ Open</small>
+            </>
+          ) : (
+            <p>
+              {pitch
+                ? "This pitch is outside the mapped registers for your reference Sa."
+                : listening
+                  ? "Play a steady note to see its fingering."
+                  : "Enable the microphone to see the fingering for the note you play."}
+            </p>
+          )}
+          <p>
+            {tuner
+              ? "Hole 1 is nearest the blowing hole."
+              : "Suggested fingering for the heard pitch. Hole 1 is nearest the blowing hole."}
+          </p>
+        </section>
+        <section className="note-history">
+          <h3>Recent notes</h3>
+          <div className="recent">
+            {recent.length ? (
+              recent.map((n, i) => <span key={i}>{n}</span>)
+            ) : (
+              <small>Your notes will appear here as you play.</small>
+            )}
           </div>
-          <small>● Closed &nbsp; ◐ Half-covered &nbsp; ○ Open</small>
-        </>
-      ) : (
-        <p>
-          {pitch
-            ? "This pitch is outside the mapped registers for your reference Sa."
-            : listening
-              ? "Play a steady note to see its fingering."
-              : "Enable the microphone to see the fingering for the note you play."}
-        </p>
-      )}
-      <p>
-        Suggested fingering for the heard pitch. Hole 1 is nearest the blowing
-        hole.
-      </p>
-      <h3>Recent notes</h3>
-      <div className="recent">
-        {recent.length ? (
-          recent.map((n, i) => <span key={i}>{n}</span>)
-        ) : (
-          <small>Your notes will appear here as you play.</small>
-        )}
+        </section>
       </div>
     </section>
   );

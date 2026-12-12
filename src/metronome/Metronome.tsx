@@ -24,7 +24,9 @@ function loadSettings() {
   }
 }
 
-export function Metronome() {
+export function Metronome({
+  settingsOpen = false,
+}: { settingsOpen?: boolean } = {}) {
   const [settings, setSettings] = useState(loadSettings);
   const config = useRef(settings);
   const [running, setRunning] = useState(false);
@@ -147,7 +149,7 @@ export function Metronome() {
           </button>
         </div>
       </div>
-      <details>
+      <details open={settingsOpen}>
         <summary>Metronome settings</summary>
         <div className="metro-settings">
           <label>

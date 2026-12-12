@@ -605,20 +605,6 @@ footer i {
   border-radius: 6px;
   font-size: 12px;
 }
-.live-layout {
-  max-width: 800px;
-  margin-inline: auto;
-  text-align: center;
-}
-.live-layout .live-model {
-  margin: 0;
-  background: none;
-}
-.live-layout .model {
-  height: clamp(165px, 27vw, 265px);
-  background: none;
-}
-
 .model::before {
   content: "";
   position: absolute;
@@ -628,21 +614,6 @@ footer i {
   border-radius: 50%;
   background: radial-gradient(ellipse, #4b3b2426, transparent 70%);
   pointer-events: none;
-}
-.live-layout .tuner {
-  max-width: 490px;
-  margin-inline: auto;
-  padding: 20px 0 8px;
-  border: 0;
-  background: transparent;
-}
-.live-layout .card-title,
-.live-layout .hole-key,
-.live-layout .recent {
-  justify-content: center;
-}
-.live-layout .status {
-  margin-left: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .model canvas {
