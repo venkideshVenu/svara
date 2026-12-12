@@ -7,6 +7,7 @@ import { readStored, save } from "./storage";
 import { legacyDestination, routes, type Route } from "./routes";
 import "../style.css";
 import "./motion.css";
+import { enableNavigationMotion } from "./navigationMotion";
 import { LayoutEditing } from "./Workspace";
 
 export interface PracticeProps {
@@ -115,8 +116,18 @@ export function mountPage(id: Route, Page: ComponentType<PracticeProps>) {
     const root = createRoot(document.getElementById("root")!);
     // Commit the destination before the browser captures its navigation snapshot.
     flushSync(() => root.render(<PageLayout id={id} Page={Page} />));
+    const disposeMotion = enableNavigationMotion(
+      document.querySelector("main")!,
+    );
     // Release microphone tracks and audio clocks even when the browser caches this document.
-    window.addEventListener("pagehide", () => root.unmount(), { once: true });
+    window.addEventListener(
+      "pagehide",
+      () => {
+        disposeMotion();
+        root.unmount();
+      },
+      { once: true },
+    );
   }
   mount();
   window.addEventListener("pageshow", (event) => {

@@ -11,22 +11,21 @@
   }
 
   ::view-transition-group(*) {
-    animation-duration: 240ms;
+    animation-duration: 320ms;
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   ::view-transition-old(root) {
-    animation: page-leave 150ms ease-in both;
+    animation: page-leave 170ms ease-in both;
   }
   ::view-transition-new(root) {
-    animation: page-arrive 240ms ease-out both;
+    animation: page-arrive 340ms cubic-bezier(0.2, 0.75, 0.22, 1) both;
   }
 
   /* Also provide an entrance on direct visits and older navigation engines. */
-  .heading h1,
-  .home-copy h1 {
-    animation: detail-arrive 260ms ease-out;
+  main {
+    animation: page-arrive 340ms cubic-bezier(0.2, 0.75, 0.22, 1);
   }
-  :root:active-view-transition :is(.heading h1, .home-copy h1) {
+  :root:active-view-transition main {
     animation: none;
   }
 }
@@ -34,13 +33,13 @@
 @keyframes page-leave {
   to {
     opacity: 0;
-    transform: translateY(-5px);
+    transform: translateY(-9px);
   }
 }
 @keyframes page-arrive {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(16px);
   }
 }
 @keyframes detail-arrive {
