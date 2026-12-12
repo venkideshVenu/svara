@@ -3,6 +3,7 @@ import {
   createContext,
   isValidElement,
   useContext,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactElement,
@@ -56,9 +57,45 @@ export function Workspace({
   const [order, setOrder] = useState(() =>
     reconcileOrder(ids, readStored(key)),
   );
+  const container = useRef<HTMLDivElement>(null);
+  const previousBounds = useRef(new Map<Element, DOMRect>());
+  useLayoutEffect(() => {
+    const animations: Animation[] = [];
+    for (const [element, before] of previousBounds.current) {
+      const after = element.getBoundingClientRect();
+      const dx = before.left - after.left;
+      const dy = before.top - after.top;
+      if (dx || dy)
+        animations.push(
+          element.animate(
+            [
+              { transform: `translate(${dx}px, ${dy}px)` },
+              { transform: "translate(0, 0)" },
+            ],
+            { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" },
+          ),
+        );
+    }
+    previousBounds.current.clear();
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [order]);
   const dragged = useRef<string | null>(null);
   const [message, announce] = useState("");
   function move(id: string, to: number) {
+    if (order[to] === id) return;
+    if (
+      container.current &&
+      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches
+    ) {
+      for (const section of Array.from(
+        container.current.querySelectorAll<HTMLElement>(
+          ":scope > [data-section]",
+        ),
+      )) {
+        if (typeof section.animate === "function")
+          previousBounds.current.set(section, section.getBoundingClientRect());
+      }
+    }
     const next = order.filter((item) => item !== id);
     next.splice(to, 0, id);
     setOrder(next);
@@ -71,6 +108,7 @@ export function Workspace({
   }
   return (
     <div
+      ref={container}
       className={"workspace " + className}
       data-editing={editing || undefined}
     >

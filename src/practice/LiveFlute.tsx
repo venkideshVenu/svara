@@ -19,7 +19,8 @@ export function LiveFlute({
   tuner?: ReactNode;
 }) {
   const pattern = pitch ? fingeringFor(pitch.midi, base) : undefined;
-  const [recent, setRecent] = useState<string[]>([]);
+  const [recent, setRecent] = useState<{ id: number; label: string }[]>([]);
+  const sequence = useRef(0);
   const candidate = useRef({ midi: -1, frames: 0 });
   const previous = useRef(-1);
   useEffect(() => {
@@ -39,11 +40,11 @@ export function LiveFlute({
     candidate.current.frames++;
     if (candidate.current.frames < 2 || previous.current === midi) return;
     previous.current = midi;
-    if (pitch)
-      setRecent((old) => [
-        ...old.slice(-7),
-        pitch.swara + " · " + pitch.name + pitch.octave,
-      ]);
+    const entry = {
+      id: sequence.current++,
+      label: pitch.swara + " · " + pitch.name + pitch.octave,
+    };
+    setRecent((old) => [...old.slice(-7), entry]);
   }, [pitch]);
   return (
     <section className="card live-flute">
@@ -106,7 +107,7 @@ export function LiveFlute({
           <h3>Recent notes</h3>
           <div className="recent">
             {recent.length ? (
-              recent.map((n, i) => <span key={i}>{n}</span>)
+              recent.map((n) => <span key={n.id}>{n.label}</span>)
             ) : (
               <small>Your notes will appear here as you play.</small>
             )}

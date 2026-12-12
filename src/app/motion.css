@@ -49,3 +49,36 @@
     transform: translateY(4px);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-keys button,
+  .tabs button {
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      transform 120ms ease-out;
+  }
+  .home-keys button:active,
+  .tabs button:active {
+    transform: scale(0.95);
+  }
+  .phrase .current {
+    animation: note-cue 230ms ease-out;
+  }
+  .phrase .done {
+    transition: background-color 180ms ease-out;
+  }
+  .recent span,
+  .beginner-tip,
+  .move-tools {
+    animation: detail-arrive 180ms ease-out;
+  }
+}
+@keyframes note-cue {
+  from {
+    transform: scale(0.94);
+  }
+  65% {
+    transform: scale(1.04);
+  }
+}
