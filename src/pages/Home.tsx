@@ -9,6 +9,11 @@ import "./home.css";
 const firstNotes = [0, 2, 4];
 const paths = [
   {
+    route: routes["play-flute"],
+    title: "Play a virtual bansuri",
+    description: "Touch the notes to make a melody and explore the fingerings.",
+  },
+  {
     route: routes.studio,
     title: "Build a practice routine",
     description:

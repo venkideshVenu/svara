@@ -22,6 +22,14 @@ export const routes = {
     description:
       "Play one note at a time to see its swara, pitch accuracy, and fingering.",
   },
+  "play-flute": {
+    path: "/play-flute/",
+    label: "Play Flute",
+    title: "Play the flute",
+    icon: "play",
+    description:
+      "Hold a note with your mouse or finger, or use the letter shortcuts. Slide across the notes to play a phrase.",
+  },
   lessons: {
     path: "/lessons/",
     label: "Lessons",

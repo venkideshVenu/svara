@@ -1022,3 +1022,27 @@ footer {
 .metro-display .metronome-model {
   background: radial-gradient(ellipse at 50% 65%, #bb876c14, transparent 68%);
 }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topbar {
+    gap: 10px;
+  }
+  .topbar nav {
+    gap: 1px;
+  }
+  .topbar nav a {
+    padding: 8px 7px;
+  }
+  .keybadge {
+    font-size: 11px;
+  }
+  .layout-toggle {
+    padding: 8px;
+  }
+}
+@media (max-width: 520px) {
+  nav a {
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+  }
+}

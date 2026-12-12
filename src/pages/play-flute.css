@@ -1,0 +1,89 @@
+.flute-console {
+  background: linear-gradient(145deg, #ebf3fb, #dde9fc);
+  padding: clamp(16px, 3vw, 42px);
+  border-radius: 32px;
+}
+.play-stage {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: center;
+  min-width: 0;
+}
+.play-stage small {
+  color: var(--muted);
+}
+.play-stage h2 {
+  font-size: clamp(30px, 5vw, 70px);
+  color: var(--accent);
+}
+.play-stage .model {
+  height: clamp(140px, 16vw, 205px);
+  mask-image: none;
+}
+.play-holes {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  margin: 4px 0 16px;
+}
+.play-keys {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 5px;
+}
+.play-keys button {
+  display: grid;
+  justify-items: start;
+  align-content: space-between;
+  text-align: left;
+  gap: 2px;
+  min-height: 82px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  user-select: none;
+  touch-action: none;
+}
+.play-keys button.natural {
+  background: #fffdf8;
+  color: #20355a;
+}
+.play-keys button.altered {
+  background: #314c80;
+  color: white;
+}
+.play-keys button[data-playing="true"] {
+  background: var(--accent);
+  color: white;
+  box-shadow: inset 0 3px 7px #101d4533;
+}
+.play-keys button span,
+.play-keys kbd {
+  font-size: 11px;
+}
+.play-keys kbd {
+  justify-self: end;
+  opacity: 0.8;
+}
+@media (max-width: 760px) {
+  .play-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .play-keys button {
+    grid-row: auto !important;
+    grid-column: auto !important;
+    min-height: 65px;
+  }
+  .play-keys button.natural {
+    order: -1;
+  }
+  .play-keys kbd {
+    display: none;
+  }
+  .play-stage {
+    grid-template-columns: 1fr 2fr;
+  }
+  .play-stage .model {
+    min-height: 100px;
+  }
+}

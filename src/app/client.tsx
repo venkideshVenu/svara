@@ -1,6 +1,7 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { PageLayout } from "./mount";
+import PlayFlute from "../pages/PlayFlute";
 import Home from "../pages/Home";
 import Studio from "../pages/Studio";
 import LiveListen from "../pages/LiveListen";
@@ -11,6 +12,7 @@ import { captureScene, revealScene } from "./navigationMotion";
 
 const pages = {
   home: Home,
+  "play-flute": PlayFlute,
   studio: Studio,
   "live-listen": LiveListen,
   lessons: Lessons,

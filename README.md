@@ -13,6 +13,8 @@ npm run dev
 
 Open the localhost address printed by Vite. Open **Live Listen** and click **Enable microphone** to start listening. For a phone or a deployed site, serve the app over HTTPS. Reference tones and finger diagrams are available without microphone permission.
 
+In **Play Flute**, hold the on-screen notes with a mouse or finger, or use the displayed letter shortcuts. The virtual instrument follows your saved reference octave.
+
 ## Practice
 
 1. In **Instrument**, choose the reference octave closest to your flute's Sa (C4 or C5). The floating flute faces forward so all six finger holes stay visible.
@@ -34,6 +36,7 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 | Page | URL |
 | --- | --- |
 | Home | `/` |
+| Play Flute | `/play-flute/` |
 | Studio | `/studio/` |
 | Live Listen | `/live-listen/` |
 | Lessons | `/lessons/` |
