@@ -1,12 +1,12 @@
 import { Workspace, WorkspaceSection } from "../app/Workspace";
-import { mountPage, type PracticeProps } from "../app/mount";
+import type { PracticeProps } from "../app/mount";
 import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
 import { BeginnerTip, LessonFaq } from "../lesson/BeginnerHelp";
 import { usePhrase, phrase } from "../lesson/usePhrase";
 import { Icon } from "../ui/Icon";
 import { Metronome } from "../metronome/Metronome";
-function Lessons({ audio, base }: PracticeProps) {
+export default function Lessons({ audio, base }: PracticeProps) {
   const { pitch } = audio;
   const listening = audio.state === "listening";
   const { step, setStep, completed, held } = usePhrase(audio, base);
@@ -142,4 +142,3 @@ function Lessons({ audio, base }: PracticeProps) {
     </>
   );
 }
-mountPage("lessons", Lessons);

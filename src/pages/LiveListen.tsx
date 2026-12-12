@@ -1,12 +1,12 @@
 import { Workspace, WorkspaceSection } from "../app/Workspace";
-import { mountPage, type PracticeProps } from "../app/mount";
+import type { PracticeProps } from "../app/mount";
 import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
 import { BeginnerTip } from "../lesson/BeginnerHelp";
 import { Metronome } from "../metronome/Metronome";
 import "./live-listen.css";
 
-function LiveListen({ audio, base }: PracticeProps) {
+export default function LiveListen({ audio, base }: PracticeProps) {
   const { pitch } = audio;
   const listening = audio.state === "listening";
   return (
@@ -28,4 +28,3 @@ function LiveListen({ audio, base }: PracticeProps) {
     </>
   );
 }
-mountPage("live-listen", LiveListen);

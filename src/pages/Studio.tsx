@@ -1,11 +1,11 @@
 import { Workspace, WorkspaceSection } from "../app/Workspace";
 import { routes } from "../app/routes";
-import { mountPage, type PracticeProps } from "../app/mount";
+import type { PracticeProps } from "../app/mount";
 import { Icon } from "../ui/Icon";
 import { Flute } from "../flute/Flute";
 import { FingeringGuide } from "../practice/FingeringGuide";
 import { Metronome } from "../metronome/Metronome";
-function Studio({ audio, base }: PracticeProps) {
+export default function Studio({ audio, base }: PracticeProps) {
   return (
     <>
       <Workspace page="studio">
@@ -54,4 +54,3 @@ function Studio({ audio, base }: PracticeProps) {
     </>
   );
 }
-mountPage("studio", Studio);

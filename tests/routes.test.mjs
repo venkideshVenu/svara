@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { build } from "vite";
 import { routes, legacyDestination } from "../src/app/routes.ts";
 
-test("every page builds a standalone HTML document with its own entry script", async () => {
+test("every page builds a standalone HTML document with the shared navigation runtime", async () => {
   const result = await build({ logLevel: "silent", build: { write: false } });
   const files = new Map(result.output.map((file) => [file.fileName, file]));
   const entries = new Set();
@@ -15,7 +15,7 @@ test("every page builds a standalone HTML document with its own entry script", a
     assert.equal(files.get(entry)?.type, "chunk");
     entries.add(entry);
   }
-  assert.equal(entries.size, Object.keys(routes).length);
+  assert.equal(entries.size, 1);
 });
 test("old bookmarks resolve only to known app pages", () => {
   for (const [id, route] of Object.entries(routes))

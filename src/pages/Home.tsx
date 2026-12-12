@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { mountPage, type PracticeProps } from "../app/mount";
+import type { PracticeProps } from "../app/mount";
 import { routes } from "../app/routes";
 import { Flute } from "../flute/Flute";
 import { swaras } from "../music/swaras";
@@ -28,7 +28,7 @@ const paths = [
   },
 ];
 
-function Home({ audio, base }: PracticeProps) {
+export default function Home({ audio, base }: PracticeProps) {
   const [offset, select] = useState(0);
   const note = swaras[offset];
   return (
@@ -98,4 +98,3 @@ function Home({ audio, base }: PracticeProps) {
     </>
   );
 }
-mountPage("home", Home);

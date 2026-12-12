@@ -1,9 +1,9 @@
 import { Workspace, WorkspaceSection } from "../app/Workspace";
-import { mountPage, type PracticeProps } from "../app/mount";
+import type { PracticeProps } from "../app/mount";
 import { Icon } from "../ui/Icon";
 import { Flute } from "../flute/Flute";
 import { FingeringGuide } from "../practice/FingeringGuide";
-function Instrument({ audio, base, setBase }: PracticeProps) {
+export default function Instrument({ audio, base, setBase }: PracticeProps) {
   return (
     <>
       <Workspace page="instrument">
@@ -56,4 +56,3 @@ function Instrument({ audio, base, setBase }: PracticeProps) {
     </>
   );
 }
-mountPage("instrument", Instrument);

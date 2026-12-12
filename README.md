@@ -39,7 +39,7 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 | Lessons | `/lessons/` |
 | Instrument | `/instrument/` |
 
-Existing bookmarks such as `/#lessons` redirect to their corresponding page. Page navigation uses standard links. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
+Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. A clipped outgoing snapshot reveals the incoming page, and visible flutes can travel between their two positions. Reduced motion switches views immediately. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
 
 Use **Arrange layout** to drag a section by its handle or move it with the arrow buttons. Choose **Done arranging** to return to practice. Each page remembers its section order on this device.
 
@@ -48,5 +48,5 @@ Use **Arrange layout** to drag a section by its handle or move it with the arrow
 - Page entry components live in `src/pages/`. The shared layout, navigation metadata, legacy bookmark mapping, and page lifecycle live in `src/app/`.
 - `src/audio/` handles microphone input, pitch detection, and reference playback. `src/music/` contains swaras and fingering data. The tuner and fingering guide live in `src/practice/`.
 - Lesson behavior, the flute model, and the metronome each have their own directory. Keep feature-specific state with its feature.
-- To add a page, add its metadata to `src/app/routes.ts`, create an entry component in `src/pages/` that calls `mountPage`, and provide a matching HTML entry in the URL directory. Set its title and module script using an existing page as a template. Navigation and the Vite build read the route registry.
+- To add a page, add its metadata to `src/app/routes.ts`, export its page component from `src/pages/` and register it in `src/app/client.tsx`, and provide a matching HTML entry in the URL directory. Set its title and module script using an existing page as a template. Navigation and the Vite build read the route registry.
 - Run `npm test` and `npm run build` before committing. Tests cover the generated page entries, legacy links, pitch detection, fingering mappings, and reference audio.

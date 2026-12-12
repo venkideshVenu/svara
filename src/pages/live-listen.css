@@ -1,18 +1,18 @@
-/* Only the Live Listen document loads this stylesheet. */
-.heading .eyebrow {
+/* Scope page chrome so it can share a document with the other routes. */
+main[data-page="live-listen"] .heading .eyebrow {
   display: none;
 }
-.heading {
+main[data-page="live-listen"] .heading {
   margin: 18px 0;
   display: flex;
   align-items: baseline;
   gap: 24px;
 }
-.heading h1 {
+main[data-page="live-listen"] .heading h1 {
   font-size: clamp(34px, 3.6vw, 46px);
   margin: 0;
 }
-.heading p {
+main[data-page="live-listen"] .heading p {
   font-size: 14px;
 }
 .live-layout {
@@ -158,18 +158,18 @@
 .live-layout .metro-settings input[type="range"] {
   margin: 6px 0;
 }
-footer {
+main[data-page="live-listen"] footer {
   margin: 12px 0;
   padding-top: 8px;
 }
 @media (min-width: 900px) and (max-height: 800px) {
-  .topbar {
+  body:has(#root > main[data-page="live-listen"]) .topbar {
     height: 56px;
   }
-  .heading {
+  main[data-page="live-listen"] .heading {
     margin: 10px 0;
   }
-  .heading h1 {
+  main[data-page="live-listen"] .heading h1 {
     font-size: 34px;
   }
   .live-layout > .workspace-section > .card {
@@ -187,10 +187,10 @@ footer {
   }
 }
 @media (max-width: 899px) {
-  .heading {
+  main[data-page="live-listen"] .heading {
     display: block;
   }
-  .heading p {
+  main[data-page="live-listen"] .heading p {
     margin-top: 6px;
   }
   .live-layout {
