@@ -39,7 +39,7 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 | Lessons | `/lessons/` |
 | Instrument | `/instrument/` |
 
-Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. A clipped outgoing snapshot reveals the incoming page, and visible flutes can travel between their two positions. Reduced motion switches views immediately. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
+Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. A sound-wave ripple reveals the incoming page from the flute’s position, and visible flutes arc between their two positions. Going back contracts the ripple. Reduced motion switches views immediately. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
 
 Use **Arrange layout** to drag a section by its handle or move it with the arrow buttons. Choose **Done arranging** to return to practice. Each page remembers its section order on this device.
 

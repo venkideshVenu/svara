@@ -1,3 +1,4 @@
+import { rippleFrames } from "./ripple";
 // A visual-only copy lets the outgoing page release its microphone immediately.
 // Copy canvas pixels explicitly: cloneNode copies canvas elements but not their images.
 export function captureScene(main: HTMLElement) {
@@ -71,6 +72,10 @@ function carryFlute(
   const travel = from.animate(
     [
       { transform: "none" },
+      {
+        offset: 0.5,
+        transform: `translate(${dx * 0.5}px,${dy * 0.5 - Math.min(22, Math.hypot(dx, dy) * 0.08)}px) scale(${Math.sqrt(scale)})`,
+      },
       { transform: `translate(${dx}px,${dy}px) scale(${scale})` },
     ],
     { ...timing, fill: "forwards" },
@@ -97,37 +102,39 @@ export function revealScene(
   const scene = layer.firstElementChild as HTMLElement;
   scene.style.top = parseFloat(scene.style.top) - top + "px";
   document.body.append(layer);
-  const start = "polygon(0% 0%,100% 0%,100% 100%,0% 100%)";
-  const end = back
-    ? "polygon(100% 0%,100% 0%,100% 100%,108% 100%)"
-    : "polygon(0% 0%,-8% 0%,0% 100%,0% 100%)";
-  const timing = { duration: 420, easing: "cubic-bezier(.45,0,.2,1)" };
+  const rect = layer.getBoundingClientRect();
+  const source = visibleFlute(
+    back ? main : scene,
+    top,
+  )?.getBoundingClientRect();
+  const x = source ? source.left + source.width * 0.5 : rect.width * 0.5;
+  const y = source
+    ? source.top + source.height * 0.5 - top
+    : rect.height * 0.38;
+  const frames = rippleFrames(rect.width, rect.height, x, y, back);
+  const timing = {
+    duration: 480,
+    easing: "cubic-bezier(.35,.03,.22,1)",
+    fill: "both" as const,
+  };
   const releaseFlute = carryFlute(scene, main, top, timing);
-  const wipe = layer.animate([{ clipPath: start }, { clipPath: end }], {
-    ...timing,
-    fill: "forwards",
-  });
-  const drift = scene.animate(
-    [{ transform: "none" }, { transform: `translateX(${back ? 16 : -16}px)` }],
-    timing,
-  );
-  const arrive = main.animate(
-    [
-      { transform: `translateY(6px) translateX(${back ? -12 : 12}px)` },
-      { transform: "none" },
-    ],
-    timing,
-  );
+  const crest = document.createElement("div");
+  crest.className = "route-wave";
+  crest.style.top = top + "px";
+  crest.setAttribute("aria-hidden", "true");
+  document.body.append(crest);
+  const wipe = layer.animate(frames.reveal, timing);
+  const glint = crest.animate(frames.crest, timing);
   function clear() {
     clearTimeout(deadline);
     releaseFlute?.();
     layer.remove();
     wipe.cancel();
-    drift.cancel();
-    arrive.cancel();
+    crest.remove();
+    glint.cancel();
     done();
   }
-  const deadline = window.setTimeout(clear, timing.duration + 90);
+  const deadline = window.setTimeout(clear, timing.duration + 55);
   wipe.onfinish = clear;
   return clear;
 }
