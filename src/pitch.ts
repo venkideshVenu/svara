@@ -1,26 +1,11 @@
-const names = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
-const swaras = [
-  "Sa",
-  "komal Re",
-  "Re",
-  "komal Ga",
-  "Ga",
-  "Ma",
-  "tivra Ma",
-  "Pa",
-  "komal Dha",
-  "Dha",
-  "komal Ni",
-  "Ni",
-];
-
+import {swaras} from "./swaras.ts";
 export function describePitch(hz: number) {
   const exact = 69 + 12 * Math.log2(hz / 440);
   const midi = Math.round(exact);
   return {
     midi,
-    name: names[midi % 12],
-    swara: swaras[midi % 12],
+    name: swaras[midi % 12].name,
+    swara: swaras[midi % 12].sa,
     octave: Math.floor(midi / 12) - 1,
     cents: Math.round((exact - midi) * 100),
     hz,
