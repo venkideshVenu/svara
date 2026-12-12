@@ -21,7 +21,7 @@
   gap: 16px;
   align-items: stretch;
 }
-.live-layout > .card {
+.live-layout > .workspace-section > .card {
   margin: 0;
   padding: 18px;
   min-width: 0;
@@ -62,7 +62,7 @@
   line-height: 1.05;
 }
 .live-layout .listen-details {
-  border-top: 1px solid var(--border);
+  border-top: 0;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
   gap: 14px;
@@ -78,7 +78,7 @@
   line-height: 1.4;
 }
 .live-layout .note-history {
-  border-left: 1px solid var(--border);
+  border-left: 0;
   padding-left: 14px;
 }
 .live-layout .recent {
@@ -135,7 +135,7 @@
   font-size: 11px;
 }
 .live-layout .metro details {
-  border-top: 1px solid var(--border);
+  border-top: 0;
   padding-top: 10px;
   margin-top: 14px;
 }
@@ -172,7 +172,7 @@ footer {
   .heading h1 {
     font-size: 34px;
   }
-  .live-layout > .card {
+  .live-layout > .workspace-section > .card {
     padding: 12px 15px;
   }
   .live-layout .tuner .tile {
@@ -252,5 +252,11 @@ footer {
   }
   .live-layout .scale-label {
     align-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .live-layout:has(> [data-section="metronome"]:first-child) {
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.65fr);
   }
 }

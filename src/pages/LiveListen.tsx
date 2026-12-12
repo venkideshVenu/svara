@@ -1,3 +1,4 @@
+import { Workspace, WorkspaceSection } from "../app/Workspace";
 import { mountPage, type PracticeProps } from "../app/mount";
 import { LiveFlute } from "../practice/LiveFlute";
 import { Tuner } from "../practice/Tuner";
@@ -10,15 +11,19 @@ function LiveListen({ audio, base }: PracticeProps) {
   const listening = audio.state === "listening";
   return (
     <>
-      <div className="live-layout">
-        <LiveFlute
-          pitch={pitch}
-          base={base}
-          listening={listening}
-          tuner={<Tuner audio={audio} />}
-        />
-        <Metronome settingsOpen />
-      </div>
+      <Workspace page="live-listen" className="live-layout">
+        <WorkspaceSection id="listen" label="Live tuner">
+          <LiveFlute
+            pitch={pitch}
+            base={base}
+            listening={listening}
+            tuner={<Tuner audio={audio} />}
+          />
+        </WorkspaceSection>
+        <WorkspaceSection id="metronome" label="Metronome">
+          <Metronome settingsOpen />
+        </WorkspaceSection>
+      </Workspace>
       <BeginnerTip swara={pitch?.swara} />
     </>
   );

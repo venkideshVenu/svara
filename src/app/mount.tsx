@@ -5,6 +5,7 @@ import { useInstrument } from "../audio/useInstrument";
 import { readStored, save } from "./storage";
 import { legacyDestination, routes, type Route } from "./routes";
 import "../style.css";
+import { LayoutEditing } from "./Workspace";
 
 export interface PracticeProps {
   audio: ReturnType<typeof useInstrument>;
@@ -19,6 +20,7 @@ function PageLayout({
   Page: ComponentType<PracticeProps>;
 }) {
   const audio = useInstrument();
+  const [editing, setEditing] = useState(false);
   const [base, setReference] = useState(() =>
     readStored("svara-octave") === "4" ? 60 : 72,
   );
@@ -49,12 +51,19 @@ function PageLayout({
               </a>
             ))}
           </nav>
+          <button
+            className="layout-toggle"
+            aria-pressed={editing}
+            onClick={() => setEditing(!editing)}
+          >
+            {editing ? "Done arranging" : "Arrange layout"}
+          </button>
           <span className="keybadge">
             <i /> C natural
           </span>
         </div>
       </header>
-      <main>
+      <main data-page={id}>
         <div className="heading">
           <span className="eyebrow">
             <span className="rule" /> BANSURI STUDIO
@@ -67,7 +76,9 @@ function PageLayout({
             {audio.error}
           </div>
         )}
-        <Page audio={audio} base={base} setBase={setBase} />
+        <LayoutEditing.Provider value={editing}>
+          <Page audio={audio} base={base} setBase={setBase} />
+        </LayoutEditing.Provider>
         <footer>
           <span>Svara · Bansuri practice studio</span>
           <span>

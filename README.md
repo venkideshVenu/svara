@@ -40,6 +40,8 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 
 Existing bookmarks such as `/#lessons` redirect to their corresponding page. Page navigation uses standard links. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
 
+Use **Arrange layout** to drag a section by its handle or move it with the arrow buttons. Choose **Done arranging** to return to practice. Each page remembers its section order on this device.
+
 ## Working on the app
 
 - Page entry components live in `src/pages/`. The shared layout, navigation metadata, legacy bookmark mapping, and page lifecycle live in `src/app/`.
