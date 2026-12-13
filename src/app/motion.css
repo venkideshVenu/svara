@@ -69,7 +69,7 @@ main {
   to { opacity: 1; filter: blur(0); }
 }
 
-main:focus:not(:focus-visible) {
+main:focus {
   outline: none;
 }
 
