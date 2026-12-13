@@ -4,9 +4,7 @@
   z-index: 4;
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 58vw 440px at 83% 0%, #b8d0fa99, transparent),
-    #f8f6ef;
+  background: #f7f5ef;
 }
 .route-wave {
   position: fixed;
@@ -14,7 +12,7 @@
   z-index: 4;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(120deg, #537bf0, #b0e0ff 48%, #75b8d1 78%);
+  background: linear-gradient(120deg, #244eb8, #9eb9eb 48%, #f7f5ef 82%);
 }
 main:focus:not(:focus-visible) {
   outline: none;

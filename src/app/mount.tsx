@@ -88,30 +88,33 @@ function PageSession({
     save("svara-octave", midi === 60 ? "4" : "5");
   }
   return (
-    <main data-page={id} tabIndex={-1}>
-      {id !== "home" && (
-        <div className="heading">
-          <span className="eyebrow">
-            <span className="rule" /> BANSURI STUDIO
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <main id="main-content" data-page={id} tabIndex={-1}>
+        {id !== "home" && (
+          <div className="heading">
+            <span className="eyebrow">
+              <span className="rule" /> BANSURI STUDIO
+            </span>
+            <h1>{current.title}</h1>
+            <p>{current.description}</p>
+          </div>
+        )}
+        {audio.error && (
+          <div role="alert" className="alert">
+            {audio.error}
+          </div>
+        )}
+        <LayoutEditing.Provider value={editing}>
+          <Page audio={audio} base={base} setBase={setBase} />
+        </LayoutEditing.Provider>
+        <footer>
+          <span>Svara · Bansuri practice studio</span>
+          <span>
+            <i /> Audio stays on your device
           </span>
-          <h1>{current.title}</h1>
-          <p>{current.description}</p>
-        </div>
-      )}
-      {audio.error && (
-        <div role="alert" className="alert">
-          {audio.error}
-        </div>
-      )}
-      <LayoutEditing.Provider value={editing}>
-        <Page audio={audio} base={base} setBase={setBase} />
-      </LayoutEditing.Provider>
-      <footer>
-        <span>Svara · Bansuri practice studio</span>
-        <span>
-          <i /> Audio stays on your device
-        </span>
-      </footer>
-    </main>
+        </footer>
+      </main>
+    </>
   );
 }

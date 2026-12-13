@@ -1,89 +1,24 @@
-.flute-console {
-  background: linear-gradient(145deg, #ebf3fb, #dde9fc);
-  padding: clamp(16px, 3vw, 42px);
-  border-radius: 32px;
-}
-.play-stage {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  align-items: center;
-  min-width: 0;
-}
-.play-stage small {
-  color: var(--muted);
-}
-.play-stage h2 {
-  font-size: clamp(30px, 5vw, 70px);
-  color: var(--accent);
-}
-.play-stage .model {
-  height: clamp(140px, 16vw, 205px);
-  mask-image: none;
-}
-.play-holes {
-  font-size: 12px;
-  color: var(--muted);
-  text-align: right;
-  margin: 4px 0 16px;
-}
-.play-keys {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 5px;
-}
-.play-keys button {
-  display: grid;
-  justify-items: start;
-  align-content: space-between;
-  text-align: left;
-  gap: 2px;
-  min-height: 82px;
-  padding: 10px;
-  border: 0;
-  border-radius: 10px;
-  user-select: none;
-  touch-action: none;
-}
-.play-keys button.natural {
-  background: #fffdf8;
-  color: #20355a;
-}
-.play-keys button.altered {
-  background: #314c80;
-  color: white;
-}
-.play-keys button[data-playing="true"] {
-  background: var(--accent);
-  color: white;
-  box-shadow: inset 0 3px 7px #101d4533;
-}
-.play-keys button span,
-.play-keys kbd {
-  font-size: 11px;
-}
-.play-keys kbd {
-  justify-self: end;
-  opacity: 0.8;
-}
+.flute-console { padding: clamp(18px, 3vw, 34px); border-radius: 24px 54px 24px 24px; background: #e8eef9; }
+.play-stage { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; min-width: 0; }
+.play-stage small { color: var(--muted); font-size: 13px; }
+.play-stage h2 { margin-top: 5px; color: var(--cobalt-dark); font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+.play-stage p { margin-top: 4px; color: var(--muted); font-size: 16px; }
+.play-stage .model { height: clamp(145px, 17vw, 210px); mask-image: none; }
+.play-holes { margin: 0 0 16px; color: var(--muted); font-size: 12px; text-align: right; }
+.play-keys { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; }
+.play-keys button { min-width: 0; min-height: 86px; display: grid; align-content: space-between; justify-items: start; gap: 3px; padding: 11px; border: 0; border-radius: 12px; text-align: left; user-select: none; touch-action: none; transition: transform .12s ease, background-color .14s ease, color .14s ease; }
+.play-keys button.natural { color: var(--ink); background: #fffefa; }
+.play-keys button.altered { color: white; background: #3e5b96; }
+.play-keys button[data-playing="true"] { color: white; background: var(--cobalt); box-shadow: inset 0 2px 5px #14284a30; transform: translateY(2px); }
+.play-keys button span, .play-keys kbd { font-size: 11px; }
+.play-keys kbd { justify-self: end; color: inherit; opacity: .75; }
+.flute-console > [role="alert"] { margin-top: 14px; color: #713626; }
 @media (max-width: 760px) {
-  .play-keys {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .play-keys button {
-    grid-row: auto !important;
-    grid-column: auto !important;
-    min-height: 65px;
-  }
-  .play-keys button.natural {
-    order: -1;
-  }
-  .play-keys kbd {
-    display: none;
-  }
-  .play-stage {
-    grid-template-columns: 1fr 2fr;
-  }
-  .play-stage .model {
-    min-height: 100px;
-  }
+  .play-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .play-keys button { min-height: 70px; grid-row: auto !important; grid-column: auto !important; }
+  .play-keys button.natural { order: -1; }
+  .play-keys kbd { display: none; }
+  .play-stage { grid-template-columns: 1fr 2fr; }
+  .play-stage .model { min-height: 105px; }
+  .play-holes { text-align: left; }
 }
