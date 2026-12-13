@@ -8,6 +8,7 @@ import LiveListen from "../pages/LiveListen";
 import Lessons from "../pages/Lessons";
 import Instrument from "../pages/Instrument";
 import { routes, legacyDestination, type Route } from "./routes";
+import { captureScene, revealScene } from "./navigationMotion";
 
 const pages = {
   home: Home,
@@ -35,6 +36,7 @@ function start() {
   let current = routeAt(new URL(location.href)) ?? "home";
   let index = Number(history.state?.svaraIndex) || 0;
   const positions = new Map<number, number>();
+  let clearMotion: (() => void) | undefined;
   history.replaceState({ ...history.state, svaraIndex: index }, "");
   history.scrollRestoration = "manual";
 
@@ -52,15 +54,28 @@ function start() {
   mount();
 
   function navigate(id: Route, url: URL, traverse: boolean) {
+    clearMotion?.();
+    clearMotion = undefined;
+    const main = document.querySelector("main")!;
+    const motion =
+      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches &&
+      typeof main.animate === "function";
+    const scene = motion ? captureScene(main) : null;
     positions.set(index, window.scrollY);
     const next = traverse ? Number(history.state?.svaraIndex) || 0 : index + 1;
+    const back = next < index;
     if (!traverse) history.pushState({ svaraIndex: next }, "", url.href);
     index = next;
     current = id;
 
     render(id);
-    document.querySelector("main")?.focus({ preventScroll: true });
+    const incoming = document.querySelector("main")!;
+    incoming.focus({ preventScroll: true });
     window.scrollTo(0, traverse ? (positions.get(index) ?? 0) : 0);
+    if (scene)
+      clearMotion = revealScene(scene, incoming, back, () => {
+        clearMotion = undefined;
+      });
   }
 
   document.addEventListener("click", (event) => {
@@ -106,6 +121,7 @@ function start() {
   });
 
   window.addEventListener("pagehide", () => {
+    clearMotion?.();
     root.unmount();
   });
 

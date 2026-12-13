@@ -1,3 +1,22 @@
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58vw 440px at 83% 0%, #2450bd24, transparent),
+    #f7f5ef;
+}
+.route-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(120deg, #8ba8e7, #f1c888 48%, #bac9e8 78%);
+}
+
 main:focus {
   outline: none;
 }
