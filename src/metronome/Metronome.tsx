@@ -155,6 +155,8 @@ export function Metronome({
           <label>
             Tempo · {settings.bpm} BPM
             <input
+              id="metronome-tempo"
+              name="tempo"
               type="range"
               min="30"
               max="240"
@@ -167,6 +169,8 @@ export function Metronome({
           <label>
             Beats per bar
             <select
+              id="metronome-beats"
+              name="beats-per-bar"
               value={settings.beats}
               onChange={(e) =>
                 setSettings({ ...settings, beats: Number(e.target.value) })
@@ -180,6 +184,8 @@ export function Metronome({
           <label>
             Click volume · {settings.volume}%
             <input
+              id="metronome-volume"
+              name="click-volume"
               type="range"
               min="0"
               max="100"
@@ -191,6 +197,8 @@ export function Metronome({
           </label>
           <label>
             <input
+              id="metronome-accent"
+              name="accent-first-beat"
               type="checkbox"
               checked={settings.accent}
               onChange={(e) =>
