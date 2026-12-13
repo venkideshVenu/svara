@@ -1,24 +1,155 @@
-.flute-console { padding: clamp(18px, 3vw, 34px); border-radius: 24px 54px 24px 24px; background: #e8eef9; }
-.play-stage { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; min-width: 0; }
-.play-stage small { color: var(--muted); font-size: 13px; }
-.play-stage h2 { margin-top: 5px; color: var(--cobalt-dark); font-size: clamp(44px, 6vw, 72px); line-height: 1; }
-.play-stage p { margin-top: 4px; color: var(--muted); font-size: 16px; }
-.play-stage .model { height: clamp(145px, 17vw, 210px); mask-image: none; }
-.play-holes { margin: 0 0 16px; color: var(--muted); font-size: 12px; text-align: right; }
-.play-keys { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; }
-.play-keys button { min-width: 0; min-height: 86px; display: grid; align-content: space-between; justify-items: start; gap: 3px; padding: 11px; border: 0; border-radius: 12px; text-align: left; user-select: none; touch-action: none; transition: transform .12s ease, background-color .14s ease, color .14s ease; }
-.play-keys button.natural { color: var(--ink); background: #fffefa; }
-.play-keys button.altered { color: white; background: #3e5b96; }
-.play-keys button[data-playing="true"] { color: white; background: var(--cobalt); box-shadow: inset 0 2px 5px #14284a30; transform: translateY(2px); }
-.play-keys button span, .play-keys kbd { font-size: 11px; }
-.play-keys kbd { justify-self: end; color: inherit; opacity: .75; }
-.flute-console > [role="alert"] { margin-top: 14px; color: #713626; }
-@media (max-width: 760px) {
-  .play-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .play-keys button { min-height: 70px; grid-row: auto !important; grid-column: auto !important; }
-  .play-keys button.natural { order: -1; }
-  .play-keys kbd { display: none; }
-  .play-stage { grid-template-columns: 1fr 2fr; }
-  .play-stage .model { min-height: 105px; }
-  .play-holes { text-align: left; }
+.flute-console {
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 24px 52px 24px 24px;
+  background: #e8eef9;
+}
+.play-stage {
+  display: grid;
+  grid-template-columns: minmax(190px, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  min-width: 0;
+}
+.play-readout > span,
+.play-fingering > div:first-child > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.play-readout h2 {
+  margin-top: 7px;
+  color: var(--cobalt-dark);
+  font-size: clamp(46px, 6vw, 74px);
+  line-height: .98;
+}
+.play-readout > p {
+  margin: 5px 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.play-octave {
+  display: grid;
+  gap: 6px;
+  max-width: 190px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.play-octave select {
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid #c7d2e5;
+  border-radius: 10px;
+  background: #f8f9fc;
+  font-size: 13px;
+}
+.play-instrument { min-width: 0; }
+.play-instrument .model {
+  height: clamp(150px, 19vw, 220px);
+  mask-image: none;
+}
+.play-fingering {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 2px 0 24px;
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: #f6f7fa;
+}
+.play-fingering p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.play-hole-key {
+  display: flex;
+  gap: clamp(8px, 1.7vw, 21px);
+}
+.play-hole-key span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.play-hole-key b {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #48658f;
+  border-radius: 50%;
+  background: #fffefa;
+}
+.play-hole-key .hole-c { background: #25436e; }
+.play-hole-key .hole-h { background: linear-gradient(90deg, #25436e 50%, #fffefa 50%); }
+.play-instructions {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.play-instructions h3 { font-size: 20px; }
+.play-instructions p, .play-instructions small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.play-instructions small { text-align: right; }
+.play-note-deck { display: grid; gap: 8px; touch-action: none; }
+.play-natural { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
+.play-altered { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; width: 62.5%; }
+.play-note-deck button {
+  min-width: 0;
+  min-height: 78px;
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 3px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 13px;
+  color: var(--ink);
+  background: #fffefa;
+  text-align: left;
+  user-select: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), color 150ms ease-out, background-color 150ms ease-out;
+}
+.play-note-deck button.altered { color: white; background: #405e98; }
+.play-note-deck button[data-playing="true"] { color: white; background: var(--cobalt); transform: translateY(2px); }
+.play-note-deck button strong { font: 700 19px/1.1 var(--serif); }
+.play-note-deck button span, .play-note-deck kbd { font-size: 10px; }
+.play-note-deck kbd { justify-self: end; color: inherit; opacity: .68; }
+.play-key-hint { margin-top: 10px; color: var(--muted); font-size: 11px; text-align: right; }
+.play-error { margin-top: 12px; color: #713626; }
+@media (hover: hover) and (pointer: fine) {
+  .play-note-deck button:hover { transform: translateY(-2px); }
+  .play-note-deck button[data-playing="true"]:hover { transform: translateY(1px); }
+}
+@media (max-width: 900px) {
+  .play-natural { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .play-altered { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .flute-console { padding: 15px; border-radius: 18px 36px 18px 18px; }
+  .play-stage { grid-template-columns: .8fr 1.2fr; }
+  .play-readout h2 { font-size: 46px; }
+  .play-readout > p { font-size: 14px; }
+  .play-instrument .model { height: 145px; }
+  .play-fingering { align-items: start; flex-direction: column; padding: 11px; margin-bottom: 20px; }
+  .play-hole-key { width: 100%; justify-content: space-between; }
+  .play-instructions { display: block; }
+  .play-instructions small { display: block; text-align: left; }
+  .play-note-deck { gap: 6px; }
+  .play-natural { gap: 5px; }
+  .play-altered { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .play-note-deck button { min-height: 66px; padding: 8px; border-radius: 10px; }
+  .play-note-deck button strong { font-size: 17px; }
+  .play-note-deck button span { font-size: 9px; }
+  .play-note-deck kbd { display: none; }
+  .play-key-hint { text-align: left; }
 }

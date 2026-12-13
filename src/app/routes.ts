@@ -28,7 +28,7 @@ export const routes = {
     title: "Play the flute",
     icon: "play",
     description:
-      "Hold a note with your mouse or finger, or use the letter shortcuts. Slide across the notes to play a phrase.",
+      "Tap, hold, or slide across the swara pads. Your bansuri fingering and sound update together.",
   },
   lessons: {
     path: "/lessons/",

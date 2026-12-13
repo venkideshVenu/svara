@@ -13,7 +13,7 @@ npm run dev
 
 Open the localhost address printed by Vite. Open **Live Listen** and click **Enable microphone** to start listening. For a phone or a deployed site, serve the app over HTTPS. Reference tones and finger diagrams are available without microphone permission.
 
-In **Play Flute**, hold the on-screen notes with a mouse or finger, or use the displayed letter shortcuts. The virtual instrument follows your saved reference octave.
+In **Play Flute**, tap or hold the swara pads, or slide across them to play a phrase. The bansuri fingering preview follows the selected note. Choose the lower or higher C range for your flute. Computer players can use the letter shortcuts shown below the pads.
 
 ## Practice
 
@@ -42,9 +42,7 @@ Deploy `dist/` at the site root on a static HTTPS host with directory indexes en
 | Lessons | `/lessons/` |
 | Instrument | `/instrument/` |
 
-Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. A sound-wave ripple reveals the incoming page from the flute’s position, and visible flutes arc between their two positions. Going back contracts the ripple. Reduced motion switches views immediately. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
-
-Use **Arrange layout** to drag a section by its handle or move it with the arrow buttons. Choose **Done arranging** to return to practice. Each page remembers its section order on this device.
+Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. Where supported, the browser's View Transition API reveals the next page with a soft directional focus transition and carries a visible bansuri between pages. Browsers without that API and users who prefer reduced motion get an immediate page change. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
 
 ## Working on the app
 
