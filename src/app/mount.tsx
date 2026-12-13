@@ -29,7 +29,7 @@ export function PageLayout({
             aria-current={id === "home" ? "page" : undefined}
           >
             <span className="brandmark">
-              <Icon name="wave" size={24} />
+              <img src="/brand/svara-mark.png" alt="" width="36" height="36" />
             </span>
             Svara<span className="branddot">.</span>
           </a>

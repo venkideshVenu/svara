@@ -54,7 +54,8 @@ header {
   gap: 22px;
 }
 .brand { display: inline-flex; align-items: center; flex: none; font: 800 26px/1 var(--serif); letter-spacing: -.07em; }
-.brandmark { width: 36px; height: 36px; display: grid; place-items: center; margin-right: 9px; border-radius: 12px; color: white; background: var(--cobalt); }
+.brandmark { width: 36px; height: 36px; display: grid; place-items: center; flex: none; margin-right: 9px; overflow: visible; }
+.brandmark img { display: block; width: 36px; height: 36px; max-width: none; object-fit: contain; }
 .branddot { color: var(--cobalt); }
 nav { display: flex; align-items: center; gap: 3px; margin-inline: auto; }
 nav a { min-height: 40px; padding: 9px 11px; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .18s ease, background-color .18s ease; }
@@ -206,6 +207,7 @@ footer i { width: 6px; height: 6px; background: #168159; }
   .topbar, main { width: calc(100% - 28px); }
   .brand { font-size: 24px; }
   .brandmark { width: 33px; height: 33px; }
+  .brandmark img { width: 33px; height: 33px; }
   nav { gap: 0; }
   nav a { flex-direction: column; gap: 3px; min-width: 50px; font-size: 10px; }
   nav a span { display: initial; }
