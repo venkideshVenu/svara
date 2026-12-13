@@ -26,22 +26,6 @@ function routeAt(url: URL) {
   );
 }
 
-function visibleFlute(main: HTMLElement) {
-  return Array.from(
-    main.querySelectorAll<HTMLCanvasElement>(
-      ".model:not(.metronome-model) canvas",
-    ),
-  ).find((canvas) => {
-    const rect = canvas.getBoundingClientRect();
-    return (
-      rect.width > 0 &&
-      rect.height > 0 &&
-      rect.bottom > 0 &&
-      rect.top < window.innerHeight
-    );
-  });
-}
-
 const bookmark = location.pathname === "/" && legacyDestination(location.hash);
 if (bookmark) location.replace(bookmark + location.search);
 else start();
@@ -51,8 +35,6 @@ function start() {
   let current = routeAt(new URL(location.href)) ?? "home";
   let index = Number(history.state?.svaraIndex) || 0;
   const positions = new Map<number, number>();
-  let clearTransition: (() => void) | undefined;
-  let transitionSequence = 0;
   history.replaceState({ ...history.state, svaraIndex: index }, "");
   history.scrollRestoration = "manual";
 
@@ -70,53 +52,15 @@ function start() {
   mount();
 
   function navigate(id: Route, url: URL, traverse: boolean) {
-    clearTransition?.();
-    clearTransition = undefined;
-    const sequence = ++transitionSequence;
-    const main = document.querySelector("main")!;
-    const reduceMotion = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const supportsTransition =
-      !reduceMotion && typeof document.startViewTransition === "function";
-
     positions.set(index, window.scrollY);
     const next = traverse ? Number(history.state?.svaraIndex) || 0 : index + 1;
-    const back = next < index;
     if (!traverse) history.pushState({ svaraIndex: next }, "", url.href);
     index = next;
     current = id;
 
-    const oldFlute = supportsTransition ? visibleFlute(main) : undefined;
-    if (oldFlute) oldFlute.style.viewTransitionName = "bansuri";
-
-    let newFlute: HTMLCanvasElement | undefined;
-    const update = () => {
-      render(id);
-      const incoming = document.querySelector("main")!;
-      incoming.focus({ preventScroll: true });
-      window.scrollTo(0, traverse ? (positions.get(index) ?? 0) : 0);
-      newFlute = oldFlute ? visibleFlute(incoming) : undefined;
-      if (newFlute) newFlute.style.viewTransitionName = "bansuri";
-    };
-
-    if (!supportsTransition) {
-      update();
-      return;
-    }
-
-    const rootElement = document.documentElement;
-    rootElement.dataset.transitionDirection = back ? "back" : "forward";
-    const transition = document.startViewTransition(update);
-    const cleanup = () => {
-      oldFlute?.style.removeProperty("view-transition-name");
-      newFlute?.style.removeProperty("view-transition-name");
-      if (sequence !== transitionSequence) return;
-      delete rootElement.dataset.transitionDirection;
-      clearTransition = undefined;
-    };
-    clearTransition = cleanup;
-    void transition.finished.then(cleanup, cleanup);
+    render(id);
+    document.querySelector("main")?.focus({ preventScroll: true });
+    window.scrollTo(0, traverse ? (positions.get(index) ?? 0) : 0);
   }
 
   document.addEventListener("click", (event) => {
@@ -162,7 +106,6 @@ function start() {
   });
 
   window.addEventListener("pagehide", () => {
-    clearTransition?.();
     root.unmount();
   });
 
