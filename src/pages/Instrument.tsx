@@ -6,7 +6,7 @@ import { FingeringGuide } from "../practice/FingeringGuide";
 export default function Instrument({ audio, base, setBase }: PracticeProps) {
   return (
     <>
-      <Workspace page="instrument">
+      <Workspace>
         <WorkspaceSection id="instrument" label="Flute study" wide>
           <section className="hero">
             <div className="hero-copy">

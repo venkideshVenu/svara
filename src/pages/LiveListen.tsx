@@ -11,7 +11,7 @@ export default function LiveListen({ audio, base }: PracticeProps) {
   const listening = audio.state === "listening";
   return (
     <>
-      <Workspace page="live-listen" className="live-layout">
+      <Workspace className="live-layout">
         <WorkspaceSection id="listen" label="Live tuner">
           <LiveFlute
             pitch={pitch}

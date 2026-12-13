@@ -8,7 +8,7 @@ import { Metronome } from "../metronome/Metronome";
 export default function Studio({ audio, base }: PracticeProps) {
   return (
     <>
-      <Workspace page="studio">
+      <Workspace>
         <WorkspaceSection id="instrument" label="Flute study" wide>
           <section className="hero">
             <div className="hero-copy">

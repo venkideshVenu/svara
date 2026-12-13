@@ -12,7 +12,7 @@ export default function Lessons({ audio, base }: PracticeProps) {
   const { step, setStep, completed, held } = usePhrase(audio, base);
   return (
     <>
-      <Workspace page="lessons">
+      <Workspace>
         <WorkspaceSection id="first-sound" label="First sound">
           <article className="lesson card">
             <span className="eyebrow">FIRST SOUND</span>

@@ -5,7 +5,6 @@ import { readStored, save } from "./storage";
 import { routes, type Route } from "./routes";
 import "../style.css";
 import "./motion.css";
-import { LayoutEditing } from "./Workspace";
 
 export interface PracticeProps {
   audio: ReturnType<typeof useInstrument>;
@@ -19,8 +18,6 @@ export function PageLayout({
   id: Route;
   Page: ComponentType<PracticeProps>;
 }) {
-  const [editingId, setEditingId] = useState<Route | null>(null);
-  const editing = editingId === id;
   return (
     <>
       <header>
@@ -50,21 +47,12 @@ export function PageLayout({
                 </a>
               ))}
           </nav>
-          {id !== "home" && (
-            <button
-              className="layout-toggle"
-              aria-pressed={editing}
-              onClick={() => setEditingId(editing ? null : id)}
-            >
-              {editing ? "Done arranging" : "Arrange layout"}
-            </button>
-          )}
           <span className="keybadge">
             <i /> C natural
           </span>
         </div>
       </header>
-      <PageSession key={id} id={id} Page={Page} editing={editing} />
+      <PageSession key={id} id={id} Page={Page} />
     </>
   );
 }
@@ -72,11 +60,9 @@ export function PageLayout({
 function PageSession({
   id,
   Page,
-  editing,
 }: {
   id: Route;
   Page: ComponentType<PracticeProps>;
-  editing: boolean;
 }) {
   const audio = useInstrument();
   const [base, setReference] = useState(() =>
@@ -105,9 +91,7 @@ function PageSession({
             {audio.error}
           </div>
         )}
-        <LayoutEditing.Provider value={editing}>
-          <Page audio={audio} base={base} setBase={setBase} />
-        </LayoutEditing.Provider>
+        <Page audio={audio} base={base} setBase={setBase} />
         <footer>
           <span>Svara · Bansuri practice studio</span>
           <span>
