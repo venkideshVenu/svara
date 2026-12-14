@@ -14,13 +14,17 @@ const alteredNotes = [1, 3, 6, 8, 10];
 export default function PlayFlute({ base, setBase }: PracticeProps) {
   const player = useRef<ReturnType<typeof createFlutePlayer> | null>(null);
   const held = useRef(new Map<string, number>());
+  const breaths = useRef(new Set<string>());
+  const [continuous, setContinuous] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [last, setLast] = useState(0);
   const [error, setError] = useState("");
 
   const stop = useCallback(() => {
     held.current.clear();
-    player.current?.release();
+    breaths.current.clear();
+    setContinuous(false);
+    player.current?.stop();
     setActive(null);
   }, []);
 
@@ -55,18 +59,29 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
     [sound],
   );
 
+  const endNote = useCallback(() => {
+    if (held.current.size || breaths.current.size) return;
+    player.current?.release();
+    setActive(null);
+  }, []);
+
+  const setBreath = useCallback((input: string, on: boolean) => {
+    if (on) breaths.current.add(input);
+    else breaths.current.delete(input);
+    setContinuous(breaths.current.size > 0);
+    if (!on) endNote();
+  }, [endNote]);
+
   const release = useCallback(
     (input: string) => {
       const keys = held.current;
       const wasLast = Array.from(keys.keys()).at(-1) === input;
       if (!keys.delete(input) || !wasLast) return;
       const previous = Array.from(keys.values()).at(-1);
-      if (previous === undefined) {
-        player.current?.release(0.12);
-        setActive(null);
-      } else sound(previous);
+      if (previous === undefined) endNote();
+      else sound(previous);
     },
-    [sound],
+    [sound, endNote],
   );
 
   useEffect(() => {
@@ -81,6 +96,10 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
           event.target.closest("input,select,textarea,[contenteditable=true]"))
       )
         return;
+      if (event.key === "Shift") {
+        setBreath(event.code, true);
+        return;
+      }
       const key = event.key.toLowerCase();
       const note = shortcuts.indexOf(key);
       if (note < 0) return;
@@ -89,6 +108,7 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
     }
 
     function up(event: KeyboardEvent) {
+      if (event.key === "Shift") setBreath(event.code, false);
       release(event.key.toLowerCase());
     }
 
@@ -110,7 +130,7 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
       player.current = null;
       instrument?.close();
     };
-  }, [press, release, stop]);
+  }, [press, release, setBreath, stop]);
 
   const selected = swaras[last % 12];
   const octave = Math.floor((base + last) / 12) - 1;
@@ -211,9 +231,23 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
           <div className="play-instructions">
             <div>
               <h3>Choose a swara</h3>
-              <p>Touch and hold a note. Slide between notes to play a phrase.</p>
+              <p>Hold Shift or turn on continuous breath to sustain each note until the next.</p>
             </div>
-            <small>Hole 1 is nearest the blowing hole.</small>
+            <button
+              className="play-breath"
+              type="button"
+              aria-pressed={continuous}
+              onClick={() => {
+                if (continuous) breaths.current.clear();
+                setBreath("toggle", !continuous);
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/>
+              </svg>
+              Continuous breath
+              <span aria-hidden="true">{continuous ? "On" : "Off"}</span>
+            </button>
           </div>
 
           <div className="play-note-deck" role="group" aria-label="Playable swaras">
@@ -225,7 +259,7 @@ export default function PlayFlute({ base, setBase }: PracticeProps) {
             </div>
           </div>
           <p className="play-key-hint">
-            Keyboard: A W S E D F T G Y H U J K
+            Hold a key or slide across notes. Hole 1 is closest to the blowing hole.
           </p>
           {error && <p className="play-error" role="alert">{error}</p>}
         </section>

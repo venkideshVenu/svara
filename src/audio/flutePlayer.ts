@@ -5,19 +5,41 @@ import { renderFluteNote } from "./fluteVoice";
 export function createFlutePlayer() {
   const ctx = new AudioContext();
   const samples = new Map<number, AudioBuffer>();
-  let voice:
-    { source: AudioBufferSourceNode; gain: GainNode; at: number } | undefined;
-  function release(minimum = 0) {
-    if (!voice) return;
-    const { source, gain, at } = voice;
-    const end = Math.max(ctx.currentTime, at + minimum);
-    gain.gain.setValueAtTime(1, end);
-    gain.gain.linearRampToValueAtTime(0, end + 0.045);
-    source.stop(end + 0.05);
-    voice = undefined;
+  const crossfade = 0.035;
+  let voice: {
+    source: AudioBufferSourceNode;
+    gain: GainNode;
+    at: number;
+    attack: number;
+    fadeLevel: number;
+    fadeStart: number;
+    fadeEnd: number;
+  } | undefined;
+
+  // Keep the tail available so the next key can shorten it without a gain jump.
+  function fade(now: number, start: number, duration: number) {
+    if (!voice || now >= voice.fadeEnd) return;
+    const { source, gain, at, attack, fadeStart, fadeEnd } = voice;
+    const level = now < fadeStart
+      ? (attack ? Math.min(1, (now - at) / attack) : 1)
+      : voice.fadeLevel * (fadeEnd - now) / (fadeEnd - fadeStart);
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(level, now);
+    if (start > now) gain.gain.linearRampToValueAtTime(1, start);
+    voice.fadeLevel = start > now ? 1 : level;
+    voice.fadeStart = start;
+    voice.fadeEnd = start + duration;
+    gain.gain.linearRampToValueAtTime(0, voice.fadeEnd);
+    source.stop(voice.fadeEnd);
   }
+
+  function release() {
+    if (!voice || voice.fadeEnd !== Infinity) return;
+    const now = ctx.currentTime;
+    fade(now, Math.max(now, voice.at + 0.09), 0.25);
+  }
+
   function play(midi: number) {
-    release();
     let buffer = samples.get(midi);
     if (!buffer) {
       const rate = ctx.sampleRate;
@@ -46,13 +68,27 @@ export function createFlutePlayer() {
       gain.disconnect();
     };
     const at = ctx.currentTime;
-    source.start(at);
-    voice = { source, gain, at };
+    const connected = voice && at < voice.fadeStart + 0.09;
+    const attack = connected ? crossfade : 0;
+    if (voice && at < voice.fadeEnd) {
+      fade(at, at, Math.min(connected ? crossfade : 0.065, voice.fadeEnd - at));
+    }
+    if (connected) {
+      // A fingering change starts inside the sustained tone, skipping the puff of air.
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(1, at + attack);
+    }
+    source.start(at, connected ? source.loopStart : 0);
+    voice = { source, gain, at, attack, fadeLevel: 1, fadeStart: Infinity, fadeEnd: Infinity };
     return ctx.state === "running" ? Promise.resolve() : ctx.resume();
   }
   return {
     play,
     release,
+    stop() {
+      const now = ctx.currentTime;
+      fade(now, now, 0.02);
+    },
     close() {
       release();
       void ctx.close();

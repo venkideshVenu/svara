@@ -91,13 +91,30 @@
   margin-bottom: 12px;
 }
 .play-instructions h3 { font-size: 20px; }
-.play-instructions p, .play-instructions small {
+.play-instructions p {
   margin-top: 4px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
-.play-instructions small { text-align: right; }
+.play-breath {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 24px;
+  padding: 10px 15px;
+  min-height: 44px;
+  background: white;
+  color: #25436e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.play-breath span { min-width: 2em; font-weight: 400; }
+.play-breath[aria-pressed="true"] { background: var(--cobalt); color: white; }
+.play-breath:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 .play-note-deck { display: grid; gap: 8px; touch-action: none; }
 .play-natural { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
 .play-altered { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; width: 62.5%; }
@@ -143,7 +160,7 @@
   .play-fingering { align-items: start; flex-direction: column; padding: 11px; margin-bottom: 20px; }
   .play-hole-key { width: 100%; justify-content: space-between; }
   .play-instructions { display: block; }
-  .play-instructions small { display: block; text-align: left; }
+  .play-breath { margin-top: 10px; }
   .play-note-deck { gap: 6px; }
   .play-natural { gap: 5px; }
   .play-altered { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
