@@ -1,0 +1,47 @@
+name: Bug report
+description: Report unexpected behavior in Svara.
+body:
+  - type: markdown
+    attributes:
+      value: >
+        For security concerns, follow the [security policy](https://github.com/venkideshVenu/svara/security/policy).
+        Issues are public. Please omit private recordings and personal details.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Live Listen
+        - Play Flute
+        - Lessons
+        - Metronome
+        - Studio or Instrument
+        - Home or navigation
+        - Development or build
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Choose Higher C5.
+        2. Hold Shift, press A, then S.
+        3. Release Shift.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: For tuning issues include the intended swara, detected note, frequency or cents, and flute key if known.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, operating system and browser version
+      description: For build problems, include Node and npm versions instead.
+    validations:
+      required: true

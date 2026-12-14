@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a change to the practice experience.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe a practice session and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you know the change helped?
+      placeholder: I could practice a phrase at half speed without losing the beat.
+    validations:
+      required: true
