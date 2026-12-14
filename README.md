@@ -1,53 +1,61 @@
-# Svara Studio
+<p align="center">
+  <img src="public/brand/svara-mark.png" width="96" alt="">
+</p>
 
-A local-first practice room for a six-hole Hindustani C-natural bansuri. The live tuner identifies single notes, shows their distance from equal temperament (A4 = 440 Hz), and tracks time within 10 cents. The first lesson walks through Sa–Re–Sa with a reference phrase and a microphone-guided exercise.
+# Svara
+
+**Hear your note. Find your Svara.**
+
+Svara is a free, browser-based practice studio for the six-hole C-natural bansuri. Play a note into the microphone to see its swara, pitch and suggested fingering, or try a phrase on the virtual flute with a keyboard or touchscreen.
+
+[![CI](https://github.com/venkideshVenu/svara/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/venkideshVenu/svara/actions/workflows/ci.yml)
+[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/venkideshVenu/svara/issues/new/choose) · [Security](SECURITY.md) · [GPLv3](LICENSE)
 
 ## Run locally
 
-Use Node.js 22.18 or newer and npm.
+Use Node.js 24 and npm. The minimum supported Node version is 22.18.0.
 
 ```sh
+git clone https://github.com/venkideshVenu/svara.git
+cd svara
 npm ci
 npm run dev
 ```
 
-Open the localhost address printed by Vite. Open **Live Listen** and click **Enable microphone** to start listening. For a phone or a deployed site, serve the app over HTTPS. Reference tones and finger diagrams are available without microphone permission.
+Open the localhost URL printed by Vite. You can explore the fingerings, reference tones, metronome and virtual flute without granting microphone access.
 
-In **Play Flute**, tap or hold the swara pads, or slide across them to play a phrase. The bansuri fingering preview follows the selected note. Choose the lower or higher C range for your flute. Computer players can use the letter shortcuts shown below the pads.
+## Try Sa–Re–Sa
 
-## Practice
+**With a keyboard**, open Play Flute and play **A → S → A**. Hold **Shift** across the three notes to connect them in one breath. Release Shift after lifting your fingers to let the last note fade. On a touchscreen, turn on **Continuous breath**, tap Sa, Re and Sa, then turn it off.
 
-1. In **Instrument**, choose the reference octave closest to your flute's Sa (C4 or C5). The floating flute faces forward so all six finger holes stay visible.
-2. In **Live Listen**, enable the microphone to see the heard pitch and its suggested six-hole fingering. The recent-notes strip follows your playing. In **Studio**, compare the fingerings and reference tones for Ma and Ma♯ (tivra Ma). Hole order runs from the blowing hole toward the foot.
-3. In **Lessons**, listen to the phrase, then start practice. Each target advances after about 0.7 seconds within 20 cents of the selected pitch and octave.
+**With a bansuri**, choose the octave that matches your Sa in Instrument. Open Lessons, listen to the phrase and start practice. Hold each note within 20 cents of the target for about 0.7 seconds. If the lesson stalls, check the octave in Live Listen.
 
-Audio is processed in the browser. The reference octave and phrase completion are saved in local storage. Reference notes use a locally synthesized flute voice with a breath attack, sustained harmonics, and a soft release.
+| Page | What you can do |
+| --- | --- |
+| Home `/` | Find a starting point for your first session. |
+| Studio `/studio/` | Compare swaras, fingerings and reference tones, including Ma and tivra Ma. |
+| Instrument `/instrument/` | Choose C4 or C5 and explore the six holes, numbered from the blowing hole. |
+| Live Listen `/live-listen/` | See recent notes and how long you stay within 10 cents of the target. |
+| Lessons `/lessons/` | Practice Sa–Re–Sa with live feedback. |
+| Play Flute `/play-flute/` | Hold keys, slide across pads or play with a metronome. |
 
-## Verify and build
+## Sound and privacy
+
+The tuner listens for one pitch at a time. It uses equal temperament with A4 at 440 Hz. A cent is one hundredth of a semitone. Fingerings are suggestions based on pitch. The microphone cannot tell which holes your fingers cover.
+
+Audio is processed in the browser. Svara saves the selected octave and lesson completion in local storage. Reference notes are synthesized locally. Microphone access requires localhost or HTTPS. If the tuner picks up the reference sound, try headphones.
+
+## Development and deployment
 
 ```sh
-npm test
-npm run build
+npm run check
 npm run preview
 ```
 
-Deploy `dist/` at the site root on a static HTTPS host with directory indexes enabled. Each URL has its own HTML entry. Refreshes and bookmarks work through ordinary file serving.
+The check runs tests, TypeScript and the production build. Preview serves the resulting `dist/` locally. Deploy its contents at the root of an HTTPS site with directory indexes enabled. Each page has its own HTML entry, so direct links and refreshes work. Legacy bookmarks such as `/#lessons` still resolve.
 
-| Page | URL |
-| --- | --- |
-| Home | `/` |
-| Play Flute | `/play-flute/` |
-| Studio | `/studio/` |
-| Live Listen | `/live-listen/` |
-| Lessons | `/lessons/` |
-| Instrument | `/instrument/` |
+See the [contributor guide](CONTRIBUTING.md) for the code map and testing instructions, the [brand guide](BRAND.md) for the logo, and the [maintainer guide](docs/maintaining.md) for releases and rollback.
 
-Existing bookmarks such as `/#lessons` redirect to their corresponding page. Internal links switch views inside a persistent shell. Where supported, the browser's View Transition API reveals the next page with a soft directional focus transition and carries a visible bansuri between pages. Browsers without that API and users who prefer reduced motion get an immediate page change. Leaving a page releases its microphone and metronome. Saved preferences and lesson completion carry across visits.
+## License
 
-## Working on the app
-
-- Page entry components live in `src/pages/`. The shared layout, navigation metadata, legacy bookmark mapping, and page lifecycle live in `src/app/`.
-- `src/audio/` handles microphone input, pitch detection, and reference playback. `src/music/` contains swaras and fingering data. The tuner and fingering guide live in `src/practice/`.
-- Lesson behavior, the flute model, and the metronome each have their own directory. Keep feature-specific state with its feature.
-- To add a page, add its metadata to `src/app/routes.ts`, export its page component from `src/pages/` and register it in `src/app/client.tsx`, and provide a matching HTML entry in the URL directory. Set its title and module script using an existing page as a template. Navigation and the Vite build read the route registry.
-- Run `npm test` and `npm run build` before committing. Tests cover the generated page entries, legacy links, pitch detection, fingering mappings, and reference audio.
+Copyright © 2026 Svara contributors. Svara is distributed under the [GNU General Public License version 3 only](LICENSE), without warranty.
