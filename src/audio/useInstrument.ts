@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { renderFluteNote } from "./fluteVoice";
-import { loadBansuriSample } from "./bansuriSamples";
 import { describePitch, detectPitch } from "./pitch";
 
 export function useInstrument() {
@@ -97,36 +96,22 @@ export function useInstrument() {
       setState("playing");
       await ctx.resume();
       if (token !== generation.current) return;
-      const voices = await Promise.all(notes.map(async (midi, i) => {
+      const voices = notes.map((midi, i) => {
         const duration = i === notes.length - 1 ? 0.94 : 0.77;
-        let buffer: AudioBuffer;
-        let playbackRate = 1;
-        try {
-          ({ buffer, playbackRate } = await loadBansuriSample(ctx, midi));
-        } catch {
-          buffer = ctx.createBuffer(
-            1,
-            Math.ceil(ctx.sampleRate * duration),
-            ctx.sampleRate,
-          );
-          renderFluteNote(buffer.getChannelData(0), ctx.sampleRate, midi, i);
-        }
+        const buffer = ctx.createBuffer(
+          1,
+          Math.ceil(ctx.sampleRate * duration),
+          ctx.sampleRate,
+        );
+        renderFluteNote(buffer.getChannelData(0), ctx.sampleRate, midi, i);
         const source = ctx.createBufferSource();
         source.buffer = buffer;
-        source.playbackRate.value = playbackRate;
-        const gain = ctx.createGain();
-        source.connect(gain).connect(ctx.destination);
-        return { source, gain, duration };
-      }));
-      if (token !== generation.current) return;
+        source.connect(ctx.destination);
+        return source;
+      });
       const startTime = ctx.currentTime + 0.02;
-      voices.forEach(({ source, gain, duration }, i) => {
-        const noteStart = startTime + i * 0.79;
-        gain.gain.setValueAtTime(1, noteStart);
-        gain.gain.setValueAtTime(1, noteStart + duration - 0.09);
-        gain.gain.linearRampToValueAtTime(0, noteStart + duration);
-        source.start(noteStart);
-        source.stop(noteStart + duration);
+      voices.forEach((source, i) => {
+        source.start(startTime + i * 0.79);
         if (i === voices.length - 1)
           source.onended = () => {
             if (token === generation.current) stop();
